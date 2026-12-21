@@ -6,11 +6,11 @@ Kode game ada di repo lain yang private. Jangan taruh kode atau aset mentah game
 
 ## Merilis versi game baru
 
-1. Buat Release baru dengan tag versi, misalnya `v0.3.0`.
-2. Lampirkan zip berisi `Relawan.exe` dengan nama persis `Relawan-windows.zip`. Tombol Download selalu mengambil berkas dengan nama ini dari Release terbaru.
-3. Sesuaikan `cara-main.html`, daftar "Yang bisa dimainkan sekarang" di `index.html`, dan `data/prototipe.json`.
+1. Taruh zip berisi `Relawan.exe` di `unduh/`, misalnya `unduh/Relawan-0.3.0-windows.zip`, dan hapus zip versi lama. Batas GitHub 100 MB per berkas.
+2. Ganti nama berkas dan tulisan versi di `index.html` dan `cara-main.html` (cari `0.2.0`).
+3. Sesuaikan isi `cara-main.html`, daftar "Yang bisa dimainkan sekarang" di `index.html`, dan `data/prototipe.json`, lalu buat ulang data wiki.
 
-Versi dan ukuran di beranda terisi otomatis dari Release terbaru.
+Zip lama tetap ada di riwayat git, jadi repo membesar sekitar 40 MB tiap versi. Kalau sudah terasa berat, pindahkan unduhan ke GitHub Releases.
 
 ## Memperbarui wiki
 
