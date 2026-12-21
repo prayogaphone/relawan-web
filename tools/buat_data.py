@@ -246,6 +246,10 @@ def main(berkas):
             continue
         hasil.append(isi("rumus", re.sub(r"^\d\.\s*", "", r[0]), bersih(r[1]), {}, [["Catatan", bersih(r[2])]]))
 
+    # Aturan profesi ada di Kerangka, bukan di Rumus
+    kerangka = {r[0]: r[1] for r in baris(wb, "Kerangka")}
+    hasil.append(isi("rumus", "Aturan profesi dan Pengangguran", bersih(kerangka["Profesi"]), {}, [["Cara dapat", bersih(kerangka["Profesi: cara dapat"])]]))
+
     # Pemeriksaan: tautan harus punya tujuan, id harus unik, dan daftar prototipe harus cocok
     ada = [f"{e['k']}/{e['id']}" for e in hasil]
     galat = [f"id ganda: {x}" for x in set(ada) if ada.count(x) > 1]
