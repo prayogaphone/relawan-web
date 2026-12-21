@@ -126,6 +126,7 @@ def main(berkas):
     # Racikan
     for r in T["Racikan"]:
         nama = r[0]
+        contoh = r[4].split(": ", 1)[-1]
         prov = racikan_di.get(nama, [])
         if prov:
             dapat = "Jatuh dari monster di " + ", ".join(tautan("daerah", p) + (" (langka)" if l else "") for p, l in prov) + "."
@@ -136,7 +137,7 @@ def main(berkas):
         pulau = sorted({p[1] for p in T["Peta"] if p[0] in [x[0] for x in prov]}) or [r[1] if not r[1].startswith("Endgame") else "Endgame"]
         if not r[1].startswith("Endgame"):
             dapat += " Bisa juga dibuat di Tukang Racik."
-        hasil.append(isi("racikan", nama, f"{bersih(r[3])}. Contoh di skill Serang: {r[4][:1].lower() + r[4][1:]}", {"Pulau": pulau, "Kata kunci": pecah(r[12])},
+        hasil.append(isi("racikan", nama, f"{bersih(r[3])}. Di skill Serang: {contoh[:1].lower() + contoh[1:]}", {"Pulau": pulau, "Kata kunci": pecah(r[12])},
             [["Di skill Serang", r[4]], ["Di skill Area", r[5]], ["Di skill Gerak", r[6]], ["Di Aura", r[7]], ["Di Buff", r[8]], ["Di Debuff/Utilitas", r[9]], ["Di Bertahan/Support", r[10]],
              ["Naik level", bersih(r[11])], ["Bahan", bersih(r[2])], ["Contoh build", build_dari.get(nama, "")]], dapat))
 
