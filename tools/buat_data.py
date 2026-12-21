@@ -149,7 +149,7 @@ def main(berkas):
             ubah.append(f"{tautan('skill', m[1].strip()) if m[1].strip() in nama_skill else m[1].strip()}: {m[2]}" if m else b.lstrip("- "))
         hasil.append(isi("profesi", r[0], bersih(r[4]), {"Wilayah": pecah(r[1], r"\+"), "Kata kunci": pecah(r[6])},
             [["Menguatkan", bersih(r[2])], ["Mengubah skill", ubah], ["Skill khas", f"{bersih(r[4])} ({r[8]})"], ["Pasif pemulihan", bersih(r[7])], ["Contoh build", build_dari.get(r[0], "")]],
-            bersih(r[5]) + " Kartu profesi juga bisa dibeli dari pemain lain."))
+            bersih(r[5]) + " Kartu yang belum dipakai juga bisa dibeli dari pemain lain."))
 
     # Gear unik
     for r in T["Gear Unik"]:

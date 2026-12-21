@@ -1,7 +1,7 @@
 const KATEGORI = {
   skill: ["Skill", "Semua orang bisa ambil skill apa saja. Tidak ada kelas."],
   racikan: ["Racikan", "Bahan dari monster yang dipasang ke skill, 2 slot per skill. Efeknya menyesuaikan peran skill."],
-  profesi: ["Profesi", "Kartu yang mengubah cara skill bekerja dan memberi 1 skill khas. Satu yang aktif, bisa ganti di kota."],
+  profesi: ["Profesi", "Mengubah cara skill bekerja dan memberi 1 skill khas. Pakai kartunya untuk membuka profesi itu permanen (kartunya hangus). Satu yang aktif, bisa ganti di kota."],
   unik: ["Gear unik", "Gear dengan efek yang mengubah aturan. Tidak bisa diubah lewat racik."],
   gear: ["Gear biasa", "Dasar semua gear non-unik. Rarity menentukan jumlah bonus acaknya."],
   affix: ["Bonus gear", "Bonus acak (affix) yang bisa muncul di gear Bagus dan Langka."],
