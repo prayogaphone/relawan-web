@@ -17,7 +17,7 @@ PROTO = json.loads((AKAR / "data/prototipe.json").read_text(encoding="utf-8"))
 GABUNG_PULAU = {"Bali-NT": "Sulawesi + Bali-NT", "Sulawesi": "Sulawesi + Bali-NT", "Maluku": "Maluku + Papua", "Papua": "Maluku + Papua"}
 GANTI = [
     (r"\s*Lihat tab Racikan\.", ""), (r"\s*Dipakai di tab Crafting(?=[:.])", " Dipakai di Tukang Racik"), (r"di tab Crafting", "di Tukang Racik"),
-    (r",? lihat tab \w+", ""), (r"\s*\(6 jenis di tab Konsumsi & Bahan\)", ""), (r"\s*\(tab [^)]*\)", ""),
+    (r",? lihat tab \w+", ""), (r"\s*\(6 jenis di tab Konsumsi & Bahan\)", ""), (r"di tab Konsumsi & Bahan", "ada di Jamu & bahan"), (r"\s*ala flask PoE", ""), (r"\s*\(tab [^)]*\)", ""),
     (r"Efek per poin di tab Rumus", "Efek per poin"), (r"\s*Nilai peran dan faktor tier ada di tab Angka Dasar\.", ""), (r"\s*Angka per skill ada di tab Skill\.", ""),
     (r"Nilai per peran di tab Angka Dasar\.\s*", ""), (r"\s*EXP per level dan waktu per pulau di tab Leveling", ""), (r"\bevasion\b", "Elakan"),
 ]
@@ -241,8 +241,9 @@ def main(berkas):
         hasil.append(isi("build", r[0], bersih(r[6]), {"Kata kunci": pecah(r[5])},
             [["Profesi", taut(r[1], "profesi", nama_profesi)], ["6 skill", taut(r[2], "skill", nama_skill)], ["Racikan inti", taut(r[3], "racikan", nama_racikan)], ["Gear unik inti", taut(r[4], "unik", nama_unik)]]))
     for r in T["Rumus"]:
-        if r[0].startswith("Contoh hitung"):
-            break
+        # Lewati kalkulator contoh hitung: judulnya, baris Masukan, dan baris yang isinya angka.
+        if r[0].startswith("Contoh hitung") or r[0] == "Masukan" or isinstance(r[1], (int, float)):
+            continue
         hasil.append(isi("rumus", re.sub(r"^\d\.\s*", "", r[0]), bersih(r[1]), {}, [["Catatan", bersih(r[2])]]))
 
     # Pemeriksaan: tautan harus punya tujuan, id harus unik, dan daftar prototipe harus cocok
