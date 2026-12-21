@@ -155,3 +155,4 @@ kbd { font: 700 1.05rem var(--isi); background: var(--panel); border: 2px solid 
   .merek { font-size: 1.2rem; }
   .saring label:not(.centang) { flex: 1 1 40%; } .saring select { max-width: none; width: 100%; }
 }
+code { font-size: .8em; overflow-wrap: anywhere; }

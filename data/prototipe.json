@@ -1,9 +1,18 @@
 {
   "skill": {
-    "Bogem": "Terbuka dari awal.", "Tendang": "Terbuka dari awal.", "Bentak": "Terbuka dari awal.", "Pasang Barikade": "Terbuka dari awal.",
-    "Lempar Batu": "Terbuka dari awal.", "Lempar Sandal": "Terbuka dari awal.", "Sprint": "Terbuka dari awal.", "Kaki Ringan": "Terbuka dari awal.",
-    "Setrum Kecil": "Terbuka dari awal.", "Semprot Api": "Terbuka dari awal.", "Kopi Hitam": "Terbuka dari awal.", "Obat Merah": "Terbuka dari awal.",
-    "Salto": "Terbuka di level 10."
+    "Bogem": "Terbuka dari awal.",
+    "Tendang": "Terbuka dari awal.",
+    "Bentak": "Terbuka dari awal.",
+    "Pasang Barikade": "Terbuka dari awal.",
+    "Lempar Batu": "Terbuka dari awal.",
+    "Lempar Sandal": "Terbuka dari awal.",
+    "Sprint": "Terbuka dari awal. Tanpa Tenaga, tanpa level skill.",
+    "Kaki Ringan": "Terbuka dari awal. Tanpa level skill.",
+    "Setrum Kecil": "Terbuka dari awal.",
+    "Semprot Api": "Terbuka dari awal.",
+    "Kopi Hitam": "Terbuka dari awal. Tanpa Tenaga, tanpa level skill. Mengisi 40% Tenaga.",
+    "Obat Merah": "Terbuka dari awal.",
+    "Salto": "Terbuka di level 10. Tanpa Tenaga."
   },
   "racikan": {
     "Racikan Racun": "Dapat dari awal. Berikutnya jatuh di Jakarta.",
@@ -14,17 +23,38 @@
     "Racikan Isi Tenaga": "Jatuh di Jakarta: tiap retakan yang ditutup, Biawak Kali, dan bos."
   },
   "profesi": {
-    "Satpam": "Terbuka dari awal. Pasang di Posko.", "Petinju": "Terbuka dari awal. Pasang di Posko.", "Driver Ojol": "Terbuka dari awal. Pasang di Posko."
+    "Satpam": "Terbuka dari awal. Pasang di Posko.",
+    "Petinju": "Terbuka dari awal. Pasang di Posko.",
+    "Driver Ojol": "Terbuka dari awal. Pasang di Posko."
   },
   "unik": {
-    "Helm Ojol Abadi": "Raja Biawak Ciliwung pasti menjatuhkan 1 gear unik. Biawak Kali punya peluang kecil.",
+    "Helm Ojol Abadi": "Efeknya beda dari rencana: cooldown skill Gerak 30% lebih cepat, karena skill Gerak sudah tanpa Tenaga. Raja Biawak Ciliwung pasti menjatuhkan 1 gear unik. Biawak Kali punya peluang kecil.",
     "Kalung Taring Raja Biawak": "Raja Biawak Ciliwung pasti menjatuhkan 1 gear unik, separuhnya kalung ini. Biawak Kali punya peluang kecil.",
     "Sandal Jepit Sakti": "Raja Biawak Ciliwung pasti menjatuhkan 1 gear unik. Biawak Kali punya peluang kecil."
   },
   "gear": {
-    "Pentungan": "", "Ketapel": "", "Korek Api Jumbo": "", "Gagang Sapu": "", "Sumpit Bambu": "", "Senter Setrum": "", "Kunci Inggris": "",
-    "Helm Proyek": "", "Topi Pet": "", "Caping": "", "Rompi Proyek": "", "Kaos Oblong": "", "Kemeja Batik": "", "Jaket Jeans": "", "Helm Bekas": "",
-    "Sarung Tangan Kuli": "", "Sarung Tangan Motor": "", "Sepatu Bot Proyek": "", "Sandal Jepit": "", "Kalung Taring": "", "Kalung Peluit": "", "Kalung Jimat": ""
+    "Pentungan": "",
+    "Ketapel": "",
+    "Korek Api Jumbo": "",
+    "Gagang Sapu": "",
+    "Sumpit Bambu": "",
+    "Senter Setrum": "",
+    "Kunci Inggris": "",
+    "Helm Proyek": "",
+    "Topi Pet": "",
+    "Caping": "",
+    "Rompi Proyek": "",
+    "Kaos Oblong": "",
+    "Kemeja Batik": "",
+    "Jaket Jeans": "",
+    "Helm Bekas": "",
+    "Sarung Tangan Kuli": "",
+    "Sarung Tangan Motor": "",
+    "Sepatu Bot Proyek": "",
+    "Sandal Jepit": "",
+    "Kalung Taring": "",
+    "Kalung Peluit": "",
+    "Kalung Jimat": ""
   },
   "monster": {
     "Tikus Got": "Menggigit dari dekat, datang bergerombol.",
@@ -33,5 +63,7 @@
     "Biawak Kali": "Muncul di gelombang terakhir tiap retakan.",
     "Raja Biawak Ciliwung": "Muncul di plaza tugu setelah 4 retakan ditutup."
   },
-  "daerah": { "DKI Jakarta": "Satu area: Posko, 4 retakan, dan plaza tugu." }
+  "daerah": {
+    "DKI Jakarta": "Satu area: Posko, 4 retakan, dan plaza tugu."
+  }
 }
