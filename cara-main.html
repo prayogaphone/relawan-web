@@ -7,7 +7,7 @@
 <meta name="description" content="Kontrol, launcher, alur main, dan tips untuk prototipe Relawan.">
 <meta property="og:title" content="Cara main Relawan">
 <meta property="og:description" content="Kontrol, launcher, alur main, dan tips untuk prototipe Relawan.">
-<meta property="og:image" content="https://prayogaphone.github.io/relawan-web/assets/img/api.jpg">
+<meta property="og:image" content="https://prayogaphone.github.io/relawan-web/assets/img/judul.jpg">
 <meta name="theme-color" content="#1b1626">
 <link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/gaya.css">
@@ -16,40 +16,65 @@
 <a class="lompat" href="#isi">Langsung ke isi</a>
 <header class="atas"><div class="lebar"><a class="merek" href="./">Relawan</a><nav aria-label="Utama"><a href="./">Beranda</a><a href="cara-main.html" aria-current="page">Cara main</a><a href="wiki.html">Wiki</a></nav></div></header>
 <main id="isi">
-<div class="lebar kepala"><h1>Cara main</h1><p class="redup">Panduan untuk versi 0.3.0.</p></div>
+<div class="lebar kepala"><h1>Cara main</h1><p class="redup">Panduan untuk versi 0.4.0.</p></div>
 <div class="lebar isi-halaman">
-<nav aria-label="Isi halaman"><ul><li><a href="#mulai">Sebelum mulai</a></li><li><a href="#kontrol">Kontrol</a></li><li><a href="#putaran">Satu putaran main</a></li><li><a href="#build">Cara membuat build</a></li><li><a href="#peran">Peran skill</a></li><li><a href="#bertahan">HP, Tenaga, dan mati</a></li><li><a href="#tips">Tips</a></li><li><a href="#simpan">Simpanan</a></li></ul></nav>
+<nav aria-label="Isi halaman"><ul><li><a href="#mulai">Sebelum mulai</a></li><li><a href="#kontrol">Kontrol</a></li><li><a href="#babak">Babak 1</a></li><li><a href="#kota">Gang Ronda</a></li><li><a href="#jalan">Pindah tempat</a></li><li><a href="#build">Cara membuat build</a></li><li><a href="#peran">Peran skill</a></li><li><a href="#bertahan">HP, Tenaga, dan mati</a></li><li><a href="#bos">Bos</a></li><li><a href="#retakan">Retakan</a></li><li><a href="#tips">Tips</a></li><li><a href="#simpan">Simpanan</a></li></ul></nav>
 <div class="panduan">
-<section id="mulai"><h2>Sebelum mulai</h2><p>Game dibuka lewat launcher. Isi nama karakter, pilih resolusi, kualitas, dan mode grafis, lalu klik Mulai. Kalau sudah pernah main, karakter lo tampil di situ dan bisa langsung lanjut.</p>
+<section id="mulai"><h2>Sebelum mulai</h2><p>Game dibuka lewat launcher. Pilih resolusi, kualitas, dan mode grafis, lalu klik MULAI. Di layar judul, pilih Karakter Baru untuk membuat karakter, atau Lanjutkan kalau sudah pernah main.</p>
 <ul class="daftar">
 <li><strong>Rekomendasi</strong> mengatur semuanya sesuai laptop lo.</li>
 <li><strong>Ringan (OpenGL)</strong> untuk laptop biasa. Di laptop biasa, mode ini terpilih otomatis.</li>
 <li><strong>Penuh</strong> untuk PC dengan kartu grafis terpisah. Kalau gagal jalan, buka lagi dan launcher kembali ke mode ringan.</li>
 <li>Masih berat? Turunkan kualitas dulu, baru resolusi.</li>
 </ul></section>
-<section id="kontrol"><h2>Kontrol</h2><div class="gulung"><table><thead><tr><th scope="col">Tombol</th><th scope="col">Fungsi</th></tr></thead><tbody><tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Gerak</td></tr><tr><td><kbd>Mouse</kbd></td><td>Arah serangan</td></tr><tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>7</kbd></td><td>Skill. Tahan untuk terus menyerang.</td></tr><tr><td><kbd>Klik kiri</kbd> <kbd>Klik kanan</kbd></td><td>Sama dengan 1 dan 2</td></tr><tr><td><kbd>8</kbd></td><td>Botol Jamu, memulihkan HP</td></tr><tr><td><kbd>9</kbd></td><td>Jamu Tenaga, memulihkan Tenaga</td></tr><tr><td><kbd>Spasi</kbd> <kbd>0</kbd></td><td>Dodge. Kebal sesaat.</td></tr><tr><td><kbd>K</kbd></td><td>Skill &amp; Profesi</td></tr><tr><td><kbd>C</kbd> <kbd>I</kbd></td><td>Karakter dan tas</td></tr><tr><td><kbd>Alt</kbd></td><td>Tahan untuk melihat nama semua barang di tanah</td></tr><tr><td><kbd>Esc</kbd></td><td>Menu, volume, dan atur tombol</td></tr><tr><td><kbd>F11</kbd></td><td>Layar penuh</td></tr><tr><td><kbd>F1</kbd></td><td>Alat uji: tambah monster, naik level, kebal</td></tr></tbody></table></div>
-<p>Tombol skill, jamu, dan dodge bebas diganti di <kbd>Esc</kbd>, lalu Atur tombol.</p></section>
-<section id="putaran"><h2>Satu putaran main</h2><ol class="langkah">
-<li>Mulai di Posko. Tekan <kbd>K</kbd>, pasang satu kartu profesi, isi tombol skill.</li>
-<li>Ikuti panah ungu atau peta kecil di pojok kanan atas ke retakan. Mendekat memicu 3 gelombang monster.</li>
-<li>Gelombang terakhir membawa <a href="wiki.html#monster/biawak-kali">Biawak Kali</a>. Habisi semuanya dan retakan tertutup.</li>
-<li>Ambil jatuhan. Tiap retakan memberi racikan dan gear.</li>
-<li>Kembali ke Posko untuk mengatur build. Di luar Posko, build hanya bisa dilihat. Jalan pintasnya Esc, lalu Kembali ke Posko.</li>
-<li>Setelah 4 retakan tertutup, pergi ke plaza tugu untuk melawan <a href="wiki.html#monster/raja-biawak-ciliwung">Raja Biawak Ciliwung</a>.</li>
-<li>Bos tumbang, masuk cahaya biru. Area diulang di tingkat berikutnya dengan monster lebih banyak dan lebih kuat.</li>
+<section id="kontrol"><h2>Kontrol</h2><div class="gulung"><table><thead><tr><th scope="col">Tombol</th><th scope="col">Fungsi</th></tr></thead><tbody><tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Gerak</td></tr><tr><td><kbd>Mouse</kbd></td><td>Arah serangan</td></tr><tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>7</kbd></td><td>Skill. Tahan untuk terus menyerang.</td></tr><tr><td><kbd>Klik kiri</kbd> <kbd>Klik kanan</kbd></td><td>Sama dengan 1 dan 2</td></tr><tr><td><kbd>8</kbd></td><td>Botol Jamu, memulihkan HP</td></tr><tr><td><kbd>9</kbd></td><td>Jamu Tenaga, memulihkan Tenaga</td></tr><tr><td><kbd>Spasi</kbd> <kbd>0</kbd></td><td>Dodge. Kebal sesaat.</td></tr><tr><td><kbd>E</kbd></td><td>Bicara, buka peti, aktifkan halte, naik ojol</td></tr><tr><td><kbd>T</kbd></td><td>Panggil Ojol. Butuh Voucher Ojol.</td></tr><tr><td><kbd>K</kbd></td><td>Skill &amp; Profesi</td></tr><tr><td><kbd>C</kbd> <kbd>I</kbd></td><td>Karakter dan tas</td></tr><tr><td><kbd>J</kbd></td><td>Jurnal quest, sekaligus memutar ulang cutscene</td></tr><tr><td><kbd>M</kbd></td><td>Peta Dunia</td></tr><tr><td><kbd>Tab</kbd></td><td>Peta area</td></tr><tr><td><kbd>Alt</kbd></td><td>Tahan untuk melihat nama semua barang di tanah</td></tr><tr><td><kbd>Esc</kbd></td><td>Menu, volume, dan atur tombol</td></tr><tr><td><kbd>F11</kbd></td><td>Layar penuh</td></tr><tr><td><kbd>F1</kbd></td><td>Alat uji: tambah monster, naik level, kebal</td></tr></tbody></table></div>
+<p>Semua tombol bebas diganti, kecuali gerak dan tombol sistem seperti <kbd>K</kbd> dan <kbd>Esc</kbd>. Caranya di <kbd>Esc</kbd>, lalu Atur tombol.</p></section>
+<section id="babak"><h2>Babak 1</h2><p>Panah ungu dan peta kecil di kanan atas selalu menunjuk tujuan berikutnya. Tanda seru di atas kepala warga berarti ada quest.</p><ol class="langkah">
+<li>Usir tikus di depan warung, lapor ke Bu Ratmi, lalu masuk Gang Ronda.</li>
+<li>Tutup retakan di Kampung Ciliwung. Mendekat memicu 3 gelombang monster, dan yang terakhir membawa <a href="wiki.html#monster/biawak-kali">Biawak Kali</a>.</li>
+<li>Dapat racikan pertama. Tekan <kbd>K</kbd> di kota dan pasang ke satu skill.</li>
+<li>Tembus ke Pasar Senja dan aktifkan haltenya.</li>
+<li>Di level 5, temui Coach Yanti untuk memilih satu kartu profesi gratis.</li>
+<li>Turun ke Gorong-gorong lewat Pasar Senja. Putar dua katup untuk membuka sarang Raja Tikus Got.</li>
+<li>Ke Plaza Tugu. Tutup retakannya, lalu lawan <a href="wiki.html#monster/raja-biawak-ciliwung">Raja Biawak Ciliwung</a>.</li>
 </ol></section>
+<section id="kota"><h2>Gang Ronda</h2><p>Monster tidak bisa masuk. Skill, racikan, dan profesi hanya bisa diganti di sini.</p><div class="gulung"><table><tbody>
+<tr><th scope="row">Bu Ratmi</th><td>Quest, dan Warung: Voucher Ojol 30 gold, ganti jenis jamu gratis, jual barang</td></tr>
+<tr><th scope="row">Engkong Jaya</th><td>Tukang Racik: buat dan lebur racikan, ganti bonus gear, naikkan gear Bagus jadi Langka</td></tr>
+<tr><th scope="row">Mas Fajar</th><td>Pegadaian: 6 gear Bagus dan Langka, stoknya ganti tiap 10 menit bermain</td></tr>
+<tr><th scope="row">Neng Lia</th><td>Gudang, muat 60 gear</td></tr>
+<tr><th scope="row">Coach Yanti</th><td>Kartu profesi pertama, dan reset level skill. Gratis sebelum level 5.</td></tr>
+<tr><th scope="row">Bang Udin</th><td>Angkot ke halte yang sudah aktif</td></tr>
+</tbody></table></div></section>
+<section id="jalan"><h2>Pindah tempat</h2><ul class="daftar">
+<li><strong>Pos Ronda</strong> aktif sendiri saat dilewati. Yang terakhir dilewati jadi tempat bangkit.</li>
+<li><strong>Halte</strong> diaktifkan dengan <kbd>E</kbd>. Setelah itu lo bisa pindah antar halte lewat Peta Dunia.</li>
+<li><strong>Panggil Ojol</strong> dengan <kbd>T</kbd>, lalu naik dengan <kbd>E</kbd>. Ojolnya menunggu di kota untuk mengantar balik ke titik yang sama. Tidak bisa dipanggil saat bos muncul.</li>
+</ul></section>
 <section id="build"><h2>Cara membuat build</h2><p>Build tersusun dari empat hal. Semuanya bebas dicampur.</p>
 <ul class="daftar">
-<li><strong><a href="wiki.html?k=skill">Skill</a></strong> dari tiga wilayah: <span class="STR">STR</span> pukulan dan tahan badan, <span class="AGI">AGI</span> lemparan dan kecepatan, <span class="INT">INT</span> elemen dan heal. Tiap naik level dapat 1 poin skill. Satu poin menaikkan satu skill 1 level, maksimal level 10, dan tiap level menambah kekuatannya 10%. Sprint, Kaki Ringan, dan Kopi Hitam tidak punya level.</li>
+<li><strong><a href="wiki.html?k=skill">Skill</a></strong> dari tiga wilayah: <span class="STR">STR</span> pukulan dan tahan badan, <span class="AGI">AGI</span> lemparan dan kecepatan, <span class="INT">INT</span> elemen dan heal. Tiap naik level dapat 1 poin skill. Satu poin menaikkan satu skill 1 level, maksimal level 10, dan tiap level menambah kekuatannya 10%. Kebanyakan Aura dan Buff, plus Sprint, Langkah Gaib, dan Kelit Lincah, tidak punya level.</li>
 <li><strong><a href="wiki.html?k=racikan">Racikan</a></strong> dipasang ke skill, 2 slot per skill. Racikan yang sama memberi efek berbeda tergantung peran skill. Levelnya naik dari dipakai bertarung.</li>
-<li><strong><a href="wiki.html?k=profesi">Profesi</a></strong> mengubah skill tertentu dan memberi 1 skill khas. Skill yang dikuatkan profesi dapat damage 15% lebih besar.</li>
-<li><strong><a href="wiki.html?k=gear">Gear</a></strong> memberi stat. Makin langka, makin banyak bonusnya: Biasa, Bagus, Langka, <a href="wiki.html?k=unik">Unik</a>.</li>
+<li><strong><a href="wiki.html?k=profesi">Profesi</a></strong> mengubah skill tertentu dan memberi 1 skill khas. Skill yang dikuatkan profesi dapat damage 15% lebih besar. Semua mulai sebagai Pengangguran, tanpa bonus. Pakai kartu profesi untuk membuka profesinya selamanya, lalu aktifkan di tab Profesi. Kartunya hangus. Kartu lain jatuh dari elite dan bos.</li>
+<li><strong><a href="wiki.html?k=gear">Gear</a></strong> mengisi 10 slot dan memberi stat. Makin langka, makin banyak bonusnya: Biasa, Bagus, Langka, <a href="wiki.html?k=unik">Unik</a>.</li>
 </ul></section>
 <section id="peran"><h2>Peran skill</h2><div class="gulung"><table><tbody><tr><th scope="row"><a href="wiki.html?Peran=Serang">Serang</a></th><td>Damage ke satu musuh. Untuk bos.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Area">Area</a></th><td>Damage ke banyak musuh.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Gerak">Gerak</a></th><td>Pindah cepat, kejar, atau kabur.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Aura">Aura</a></th><td>Aktif terus selama dipasang. Mencadangkan sebagian Tenaga.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Buff">Buff</a></th><td>Penguat beberapa detik.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Debuff%2FUtilitas">Debuff/Utilitas</a></th><td>Tarik, lambatkan, atau lemahkan musuh.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Bertahan%2FSupport">Bertahan/Support</a></th><td>Perisai, heal, dan penghalang.</td></tr></tbody></table></div></section>
 <section id="bertahan"><h2>HP, Tenaga, dan mati</h2><ul class="daftar">
 <li>Skill memakai Tenaga, kecuali skill Gerak dan Buff yang hanya punya cooldown. Serangan Dasar gratis dan mengisi Tenaga tiap kena. Kalau Tenaga kurang, tombol skill serangan otomatis jadi Serangan Dasar.</li>
-<li>Ada dua botol terpisah: Botol Jamu untuk HP dan Jamu Tenaga untuk Tenaga. Masing-masing 3 tegukan dan diminum manual. Satu tegukan terisi lagi tiap 14 kill, atau langsung dari Biawak Kali. Di Posko terisi penuh.</li>
-<li>Tumbang berarti balik ke Posko. Layar menunjukkan apa yang memukul lo terakhir. EXP, barang, dan retakan yang sudah ditutup tetap aman.</li>
+<li>Ada dua botol terpisah: Botol Jamu untuk HP dan Jamu Tenaga untuk Tenaga. Tiap botol muat 60 charge dan diminum manual. Kunyit Asam memakai 30 charge sekali minum, Beras Kencur 20.</li>
+<li>Charge kedua botol terisi dari kill: musuh biasa 1, elite 5, bos 20.</li>
+<li>Tumbang berarti bangkit di Pos Ronda terakhir dengan HP, Tenaga, dan jamu penuh. EXP, barang, dan retakan yang sudah ditutup tetap aman. Layar menunjukkan apa yang memukul lo terakhir.</li>
+</ul></section>
+<section id="bos"><h2>Bos</h2><ul class="daftar">
+<li>Di 75%, 50%, dan 25% HP, bos mengeluarkan jurus besar. Tulisan di layar bilang harus apa.</li>
+<li><strong>Raja Tikus Got:</strong> saat muncul tulisan AIR NAIK, berdiri di atas pipa kuning.</li>
+<li><strong>Raja Biawak Ciliwung:</strong> kalau dia kebal, bunuh dua penjaganya. Saat banjir, lari ke lingkaran biru.</li>
+<li>Bos sering menjatuhkan <a href="wiki.html?k=unik">gear unik</a>.</li>
+</ul></section>
+<section id="retakan"><h2>Retakan</h2><p>Terbuka setelah Raja Biawak tumbang. Pakai Kunci Retakan di Gerbang Retakan di kota.</p><ul class="daftar">
+<li>Tutup 4 retakan, lalu kalahkan bosnya. Hadiahnya termasuk kunci tingkat berikutnya.</li>
+<li>Tumbang tiga kali berarti gagal dan balik ke kota. Tidak ada batas waktu.</li>
+<li>Kehabisan kunci? Beli di Warung, racik di Engkong Jaya, atau kalahkan bos lagi.</li>
 </ul></section>
 <section id="tips"><h2>Tips</h2><ul class="daftar">
 <li>Tanda di tanah menunjukkan arah serangan besar. Dodge ke samping, jangan mundur lurus.</li>
@@ -58,18 +83,19 @@
 <li>Pakai <a href="wiki.html#skill/kopi-hitam">Kopi Hitam</a> saat Tenaga hampir habis. Skill ini mengisi 40% seketika.</li>
 <li>Bingung pilih gear? Sorot gear di tas untuk membandingkan, atau klik Pasang yang terbaik.</li>
 </ul></section>
-<section id="simpan"><h2>Simpanan</h2><p>Progres tersimpan otomatis di PC lo tiap 30 detik dan saat keluar, termasuk retakan yang sudah ditutup.</p>
+<section id="simpan"><h2>Simpanan</h2><p>Progres tersimpan otomatis di PC lo setiap ada perubahan. Tidak ada tombol simpan. Lanjutkan membawa lo ke Pos Ronda terakhir.</p>
 <ul class="daftar">
-<li>Download versi baru tidak menghapus progres. Progres dari 0.2 ikut terbaca.</li>
+<li>Download versi baru tidak menghapus progres. Progres dari 0.2 dan 0.3 ikut terbaca, termasuk 3 profesi yang dulu terbuka dari awal.</li>
+<li>Karakter Baru tidak menghapus yang lama. Pindah lewat Ganti Karakter di layar judul.</li>
 <li>Belum ada akun, jadi progres tidak ikut pindah ke PC lain.</li>
 <li>Letaknya di <code>%APPDATA%\Godot\app_userdata\Relawan</code>.</li>
 </ul></section>
-<section><a class="tombol" href="unduh/Relawan-0.3.0-windows.zip">Download untuk Windows</a></section>
+<section><a class="tombol" href="unduh/Relawan-0.4.0-windows.zip">Download untuk Windows</a></section>
 </div></div>
 </main>
 <footer class="bawah"><div class="lebar">
 <p>Relawan masih prototipe. Isi dan angka bisa berubah.</p>
-<p>Dibuat dengan <a href="https://godotengine.org/license/">Godot Engine</a>. Model dan animasi: Quaternius (CC0). Ikon: Lorc, Delapouite, dan kontributor <a href="https://game-icons.net">game-icons.net</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), diwarnai ulang. Huruf: Barlow Condensed dan Bowlby One SC (<a href="assets/font/LICENSE-barlow.txt">SIL Open Font License</a>).</p>
+<p>Dibuat dengan <a href="https://godotengine.org/license/">Godot Engine</a>. Model dan animasi: Quaternius (CC0). Ikon: Lorc, Delapouite, dan kontributor <a href="https://game-icons.net">game-icons.net</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), diwarnai ulang. Garis pantai Peta Dunia: <a href="https://www.naturalearthdata.com">Natural Earth</a>. Huruf: Barlow Condensed dan Bowlby One SC (<a href="assets/font/LICENSE-barlow.txt">SIL Open Font License</a>).</p>
 </div></footer>
 </body>
 </html>
