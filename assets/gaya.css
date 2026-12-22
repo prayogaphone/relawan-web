@@ -45,6 +45,7 @@ img { display: block; max-width: 100%; height: auto; }
 .pembuka h1 img { width: min(620px, 100%); }
 .pembuka p { font-size: clamp(1.35rem, 2.4vw, 1.7rem); line-height: 1.35; margin: 14px 0 26px; max-width: 40ch; }
 .aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.tahapan { color: var(--malam); background: var(--retak); border-radius: 4px; padding: 2px 9px; margin-right: 6px; }
 .aksi small { font-size: 1.1rem; color: var(--redup); }
 .bagian { padding-block: 40px; }
 .bagian > .lebar > h2 + * { margin-top: 22px; }
