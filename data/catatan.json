@@ -11,7 +11,22 @@
   "Kodok Got": "Di Gorong-gorong. Bersembunyi, lalu menerkam saat lo mendekat.",
   "Ular Got": "Di Gorong-gorong. Bersembunyi, dan gigitannya meracuni.",
   "Induk Tikus": "Elite di Gorong-gorong.",
-  "Raja Tikus Got": "Terbuka setelah dua katup diputar. Saat muncul tulisan AIR NAIK, berdiri di atas pipa kuning."
+  "Raja Tikus Got": "Terbuka setelah dua katup diputar. Saat muncul tulisan AIR NAIK, berdiri di atas pipa kuning.",
+  "Tuyul": "Mencuri gold lalu kabur. Tangkap dia, goldnya balik dengan bonus.",
+  "Pocong": "Bersembunyi, lalu melompat menyundul saat lo mendekat.",
+  "Kuntilanak": "Menghilang lalu muncul di dekat lo, sering dari belakang. Menyerang dari jauh dengan damage Gaib.",
+  "Sundel Bolong": "Menghilang lalu muncul di dekat lo dan mencakar.",
+  "Wewe Gombel": "Menyerang dari jauh dan memanggil Tuyul. Bunuh duluan.",
+  "Genderuwo": "Besar, tebal, dan hantamannya paling keras di antara para hantu.",
+  "Jerangkong": "Sering bangkit lagi sekali setelah roboh, dengan separuh HP.",
+  "Banaspati": "Kepala api yang mengejar lalu meledak.",
+  "Kuyang": "Kepala terbang. HP-nya pulih tiap serangannya kena.",
+  "Palasik": "Kepala terbang. Gigitannya meracuni, dan HP-nya pulih tiap serangannya kena.",
+  "Poppo": "Terbang cepat, bisa menghilang, dan HP-nya pulih tiap serangannya kena.",
+  "Hantu Air": "Bersembunyi, menghilang, dan menyerang dari jauh dengan damage Air.",
+  "Hantu Laut": "Menghilang lalu muncul di dekat lo. Menyerang dari jauh dengan damage Air.",
+  "Kuntilanak Merah": "Penjaga area. Menghilang lalu muncul di dekat lo.",
+  "Genderuwo Penunggu": "Penjaga area yang tebal dan pukulannya keras."
  },
  "dungeon": {
   "Gorong-gorong Jakarta": "Masuk dari Pasar Senja setelah bicara dengan Engkong Jaya. Dimainkan sendirian. Isinya Kodok Got, Ular Got, dan Induk Tikus. Putar dua katup untuk membuka sarang Raja Tikus Got.",

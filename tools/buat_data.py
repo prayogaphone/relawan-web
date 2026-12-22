@@ -112,14 +112,16 @@ NAMA_SHEET = {
     "Leviathan Karang": "Leviathan Karang Wakatobi", "Induk Retakan": "Induk Retakan Puncak Jaya", "Penjaga Kawah Bromo": "Raksasa Kawah Bromo", "Kalong Jawa": "Kalong", "Kerbau Rawa": "Kerbau",
     "Cumi Raksasa Muda": "Cumi", "Ubur-ubur Retakan": "Ubur-ubur", "Sanca Sawah": "Ular Sanca", "Ular Hutan": "Ular", "Kepiting Karang": "Kepiting", "Gajah Retakan": "Gajah", "Elang Ngarai": "Elang",
 }
+# Hantu yang sudah ada di game.
+HANTU = {"tuyul", "pocong", "kuntilanak", "sundel_bolong", "wewe", "genderuwo", "jerangkong", "banaspati", "kuyang", "palasik", "poppo", "hantu_air", "hantu_laut"}
 # Pendamping pemain, bukan musuh.
 PENDAMPING = {"lebah", "yaki", "harimau", "drone"}
 # Isi area Jakarta tersebar di kode petanya, jadi ditulis di sini.
 JAKARTA = {
-    "kampung": (["tikus", "kecoak", "kelelawar", "biawak"], ["biawak_kali"], ""),
-    "pasar": (["tikus", "kecoak", "kelelawar", "ular", "biawak", "dukun", "tunas"], ["biawak_kali"], ""),
-    "plaza": (["tikus", "kecoak", "kelelawar", "kodok", "ular", "biawak", "dukun", "tunas"], ["biawak_kali"], "raja"),
-    "gorong": (["tikus", "kodok", "ular", "kecoak", "kelelawar", "dukun", "tunas"], ["tikus_induk"], "raja_tikus"),
+    "kampung": (["tikus", "kecoak", "kelelawar", "biawak", "tuyul", "pocong"], ["biawak_kali"], ""),
+    "pasar": (["tikus", "kecoak", "kelelawar", "ular", "biawak", "tuyul", "pocong", "kuntilanak", "dukun", "tunas"], ["biawak_kali"], ""),
+    "plaza": (["tikus", "kecoak", "kelelawar", "kodok", "ular", "biawak", "kuntilanak", "tuyul", "genderuwo", "dukun", "tunas"], ["biawak_kali"], "raja"),
+    "gorong": (["tikus", "kodok", "ular", "kecoak", "kelelawar", "pocong", "jerangkong", "dukun", "tunas"], ["tikus_induk"], "raja_tikus"),
 }
 PROVINSI = {
     "DKI Jakarta": ["kota", "kampung", "pasar", "gorong", "plaza"], "Jawa Barat": ["tangkuban"], "Jawa Tengah": ["dieng"], "Jawa Timur": ["ijen", "bromo"], "Lampung": ["waykambas"], "Sumatera Selatan": ["musi"],
@@ -139,7 +141,7 @@ def isi_area(peta):
 
 def area_dari_monster():
     h = {}
-    for peta in GAME["map"]:
+    for peta in sorted(GAME["map"], key=lambda x: GAME["map"][x]["level"]):
         biasa, penjaga, bos = isi_area(peta)
         for m in [*biasa, *penjaga, bos]:
             if m:
@@ -203,7 +205,7 @@ def susun_di_game():
         if i in PENDAMPING:
             continue
         tempat = di.get(i, [])
-        teks = CATATAN["monster"].get(m["nama"], "")
+        teks = "" if i in HANTU or i in ("kunti_merah", "genderuwo_tua") else CATATAN["monster"].get(m["nama"], "")
         if nama_monster(i) != m["nama"]:
             teks = f"Di game namanya {m['nama']}. {teks}".strip()
         if tempat:
@@ -233,12 +235,23 @@ def dari_game(hasil):
     pulau = lambda p: PULAU_SHEET.get(p, p)
     level = lambda d: f"{d['level'][0]}–{d['level'][1]}"
 
+    # Di sheet hantu itu varian langka per pulau, di game mereka monster biasa.
+    hantu = {slug(mon[i]["nama"]): i for i in HANTU}
+    for e in hasil:
+        if e["k"] == "monster" and e["id"] in hantu:
+            tempat = [peta[t] for t in di[hantu[e["id"]]]]
+            e["t"] = CATATAN["monster"][e["n"]]
+            e["f"] = {"Pulau": list(dict.fromkeys(pulau(d["pulau"]) for d in tempat)), "Jenis": ["Hantu"]}
+            e["pd"] = [["Level", ", ".join(level(d) for d in tempat)]]
+            e["d"] = []
+            e.pop("g", None)
+
     for i, m in mon.items():
         if i in PENDAMPING or ("monster", slug(nama_monster(i))) in ada:
             continue
-        jenis = "Bos area" if m["bos"] else "Elite" if m["elite"] else "Biasa"
+        jenis = "Bos area" if m["bos"] else "Elite" if m["elite"] else "Hantu" if i in HANTU else "Biasa"
         tempat = di.get(i, [])
-        x = isi("monster", m["nama"], f"{'Monster biasa' if jenis == 'Biasa' else 'Penjaga' if jenis == 'Elite' else 'Bos'} di {', '.join(peta[t]['nama'] for t in tempat) or 'Way Kambas'}.",
+        x = isi("monster", m["nama"], CATATAN["monster"].get(m["nama"]) or f"{'Monster biasa' if jenis == 'Biasa' else 'Penjaga' if jenis == 'Elite' else 'Bos'} di {', '.join(peta[t]['nama'] for t in tempat) or 'Way Kambas'}.",
             {"Pulau": list(dict.fromkeys(pulau(peta[t]["pulau"]) for t in tempat)) or ["Sumatra"], "Jenis": [jenis]}, [["Level", ", ".join(level(peta[t]) for t in tempat)]])
         h.append(x)
 

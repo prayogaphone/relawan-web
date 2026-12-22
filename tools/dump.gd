@@ -29,7 +29,7 @@ func _init() -> void:
 		var d: Dictionary = Dunia.PETA[id]
 		h.map[id] = {"nama": d.nama, "level": d.level, "pulau": d.pulau, "aman": d.get("aman", false), "petunjuk": d.get("petunjuk", ""), "khas": Data.racikan_khas(id)}
 		if IsiPeta.MAP.has(id):
-			var i: Dictionary = IsiPeta.MAP[id]
+			var i: Dictionary = IsiPeta.isi(id)
 			h.map[id].merge({"monster": i.get("monster", {}).keys(), "penjaga": i.get("penjaga", []), "bos": i.get("bos", "")})
 		elif IsiPeta.KOTA.has(id):
 			h.map[id]["orang"] = IsiPeta.KOTA[id].orang
