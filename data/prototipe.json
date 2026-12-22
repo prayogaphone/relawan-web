@@ -16,7 +16,7 @@
     "Seruduk": "Terbuka dari awal.",
     "Badan Tebal": "Terbuka dari awal. Tanpa level skill.",
     "Kepal Tinju": "Terbuka dari awal. Tanpa level skill.",
-    "Sabet Cepat": "Terbuka dari awal.",
+    "Sabet Cepat": "Terbuka dari awal. Tidak memakai Tenaga.",
     "Ketapel": "Terbuka dari awal.",
     "Tabir Debu": "Terbuka dari awal.",
     "Kilat Pindah": "Terbuka dari awal.",
@@ -44,7 +44,7 @@
     "Infus": "Terbuka di level 10."
   },
   "racikan": {
-    "Racikan Racun": "Hadiah quest Retakan di Kampung Ciliwung. Jatuh acak di Jakarta dari retakan yang ditutup, peti, monster Elite dan Langka, dan bos. Bisa juga dibuat di Engkong Jaya.",
+    "Racikan Racun": "Racikan pertama lo, hadiah quest Retakan di Kampung Ciliwung. Bekerja di semua skill level 1. Jatuh acak di Jakarta dari retakan yang ditutup, peti, monster Elite dan Langka, dan bos. Bisa juga dibuat di Engkong Jaya.",
     "Racikan Hisap Darah": "Jatuh acak di Jakarta dari retakan yang ditutup, peti, monster Elite dan Langka, dan bos. Bisa juga dibuat di Engkong Jaya.",
     "Racikan Sebar": "Jatuh acak di Jakarta dari retakan yang ditutup, peti, monster Elite dan Langka, dan bos. Bisa juga dibuat di Engkong Jaya.",
     "Racikan Ledakan Api": "Hadiah quest Bau dari Bawah. Jatuh acak di Jakarta dari retakan yang ditutup, peti, monster Elite dan Langka, dan bos. Bisa juga dibuat di Engkong Jaya.",
@@ -75,8 +75,8 @@
     "Mahkota Raja Tikus": "Dari Raja Tikus Got, mulai level 7."
   },
   "gear": {
-    "Pentungan": "",
-    "Ketapel": "",
+    "Pentungan": "Gratis dari quest Senjata Posko di awal. Juga jatuh dari monster.",
+    "Ketapel": "Gratis dari quest Senjata Posko di awal. Juga jatuh dari monster.",
     "Korek Api Jumbo": "",
     "Gagang Sapu": "",
     "Sumpit Bambu": "",

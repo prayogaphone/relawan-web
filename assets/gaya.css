@@ -103,6 +103,10 @@ kbd { font: 700 1.05rem var(--isi); background: var(--panel); border: 2px solid 
 .ik { width: 1em; height: 1em; fill: currentColor; flex: none; }
 .awal { display: grid; grid-template-columns: minmax(110px, 190px) minmax(0, 1fr); gap: 20px 44px; align-items: center; }
 .awal p + p { margin-top: 12px; }
+.senjata { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 20px !important; }
+.senjata li { display: flex; align-items: center; gap: 12px; line-height: 1.25; }
+.senjata .ik { width: 52px; height: 52px; padding: 8px; background: var(--panel-terang); border-radius: 6px; }
+.senjata strong { display: block; color: var(--emas); }
 .tahap { margin-top: 20px; }
 .tahap img { border-radius: 6px 6px 0 0; border-bottom: 0; }
 .tahap figcaption { margin: 0; color: var(--teks); background: var(--panel); border: 2px solid var(--garis); border-radius: 0 0 6px 6px; padding: 14px 20px 16px; }
