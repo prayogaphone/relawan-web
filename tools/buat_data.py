@@ -3,7 +3,8 @@
 
 Pakai: python3 tools/buat_data.py sheet.xlsx
 Butuh: openpyxl
-Daftar yang sudah bisa dimainkan ada di data/prototipe.json, ubah di sana setiap rilis.
+Yang sudah ada di game diambil dari data/game.json, buat ulang tiap rilis dengan tools/dump.gd.
+Keterangan yang ditulis tangan ada di data/catatan.json.
 """
 import json
 import re
@@ -13,13 +14,15 @@ from pathlib import Path
 import openpyxl
 
 AKAR = Path(__file__).resolve().parent.parent
-PROTO = json.loads((AKAR / "data/prototipe.json").read_text(encoding="utf-8"))
+GAME = json.loads((AKAR / "data/game.json").read_text(encoding="utf-8"))
+CATATAN = json.loads((AKAR / "data/catatan.json").read_text(encoding="utf-8"))
 GABUNG_PULAU = {"Bali-NT": "Sulawesi + Bali-NT", "Sulawesi": "Sulawesi + Bali-NT", "Maluku": "Maluku + Papua", "Papua": "Maluku + Papua"}
 GANTI = [
     (r"\s*Lihat tab Racikan\.", ""), (r"\s*Dipakai di tab Crafting(?=[:.])", " Dipakai di Tukang Racik"), (r"di tab Crafting", "di Tukang Racik"),
     (r",? lihat tab \w+", ""), (r"\s*\(6 jenis di tab Konsumsi & Bahan\)", ""), (r"di tab Konsumsi & Bahan", "ada di Jamu & bahan"), (r"\s*ala flask PoE", ""), (r"\s*\(tab [^)]*\)", ""),
     (r"\s*\(detail di tab Monster\)", ""), (r"\s*Detail di tab Monster\.", ""), (r"\s*Menggantikan \"[^\"]*\"\.", ""),
     (r"Efek per poin di tab Rumus", "Efek per poin"), (r"\s*Nilai peran dan faktor tier ada di tab Angka Dasar\.", ""), (r"\s*Angka per skill ada di tab Skill\.", ""),
+    (r"Nilai peran, faktor tier, dan jalur level skill ada di tab Angka Dasar\.\s*", ""),
     (r"Nilai per peran di tab Angka Dasar\.\s*", ""), (r"\s*EXP per level dan waktu per pulau di tab Leveling", ""), (r"\bevasion\b", "Elakan"),
 ]
 
@@ -86,16 +89,198 @@ def tanpa_kurung(s):
 
 
 def isi(kat, nama, teks, saring, detail, dapat="", cari=""):
-    proto = PROTO.get(kat, {}).get(nama)
+    ada_di_game, rinci_game = DI_GAME.get(kat, {}).get(slug(nama), (None, []))
     detail = [(a, [x for x in b if x] if isinstance(b, list) else angka(b)) for a, b in detail]
     e = {"k": kat, "id": slug(nama), "n": nama, "t": teks, "f": {k: v for k, v in saring.items() if v}, "d": [[a, b] for a, b in detail if b not in ("", "-", None, [])]}
-    if dapat:
+    # Skill, gear, dan resep yang sudah ada di game cukup memakai keterangan dari game.
+    if dapat and not (kat in ("skill", "gear", "resep") and ada_di_game):
         e["g"] = dapat
-    if proto is not None:
-        e["p"] = proto
+    if ada_di_game is not None:
+        e["p"] = ada_di_game
+        if rinci_game:
+            e["pd"] = [r for r in rinci_game if r[1]]
     if cari:
         e["c"] = cari
     return e
+
+
+PULAU = {"J": "Jawa", "S": "Sumatra", "K": "Kalimantan", "W": "Bali, Nusa Tenggara, dan Sulawesi", "M": "Maluku dan Papua"}
+PULAU_SHEET = {"Sulawesi": "Sulawesi + Bali-NT", "Maluku Papua": "Maluku + Papua"}
+WUJUD = ["Serang", "Area", "Gerak", "Aura", "Buff", "Debuff", "Bertahan"]
+# Monster game yang di sheet memakai nama lain.
+NAMA_SHEET = {
+    "Leviathan Karang": "Leviathan Karang Wakatobi", "Induk Retakan": "Induk Retakan Puncak Jaya", "Penjaga Kawah Bromo": "Raksasa Kawah Bromo", "Kalong Jawa": "Kalong", "Kerbau Rawa": "Kerbau",
+    "Cumi Raksasa Muda": "Cumi", "Ubur-ubur Retakan": "Ubur-ubur", "Sanca Sawah": "Ular Sanca", "Ular Hutan": "Ular", "Kepiting Karang": "Kepiting", "Gajah Retakan": "Gajah", "Elang Ngarai": "Elang",
+}
+# Pendamping pemain, bukan musuh.
+PENDAMPING = {"lebah", "yaki", "harimau", "drone"}
+# Isi area Jakarta tersebar di kode petanya, jadi ditulis di sini.
+JAKARTA = {
+    "kampung": (["tikus", "kecoak", "kelelawar", "biawak"], ["biawak_kali"], ""),
+    "pasar": (["tikus", "kecoak", "kelelawar", "ular", "biawak", "dukun", "tunas"], ["biawak_kali"], ""),
+    "plaza": (["tikus", "kecoak", "kelelawar", "kodok", "ular", "biawak", "dukun", "tunas"], ["biawak_kali"], "raja"),
+    "gorong": (["tikus", "kodok", "ular", "kecoak", "kelelawar", "dukun", "tunas"], ["tikus_induk"], "raja_tikus"),
+}
+PROVINSI = {
+    "DKI Jakarta": ["kota", "kampung", "pasar", "gorong", "plaza"], "Jawa Barat": ["tangkuban"], "Jawa Tengah": ["dieng"], "Jawa Timur": ["ijen", "bromo"], "Lampung": ["waykambas"], "Sumatera Selatan": ["musi"],
+    "Jambi": ["kerinci"], "Sumatera Utara": ["toba", "sinabung"], "Aceh": ["leuser"], "Kalimantan Barat": ["sentarum"], "Kalimantan Tengah": ["puting"], "Kalimantan Selatan": ["barito"], "Kalimantan Timur": ["mahakam"],
+    "Kalimantan Utara": ["kayan"], "Bali": ["kuta", "batur"], "Nusa Tenggara Barat": ["rinjani"], "Nusa Tenggara Timur": ["bajo", "komodo"], "Sulawesi Selatan": ["pinisi"], "Sulawesi Tengah": ["lorelindu"],
+    "Sulawesi Utara": ["tangkoko"], "Sulawesi Tenggara": ["wakatobi"], "Maluku": ["ambon", "ora", "banda"], "Papua Barat Daya": ["rajaampat"], "Papua Pegunungan": ["kabut_hub", "baliem"], "Papua Tengah": ["paniai", "puncakjaya"],
+}
+WARGA_JAKARTA = ["ratmi", "racik", "lelang", "gudang", "pelatih", "terminal", "raka"]
+TOMBOL = {"{panel_tas}": "I", "{panel_build}": "K", "{panel_racikan}": "L", "{panel_profesi}": "P"}
+
+
+def isi_area(peta):
+    """Monster biasa, penjaga, dan bos satu area, sebagai id monster."""
+    d = GAME["map"][peta]
+    return JAKARTA.get(peta) or (d.get("monster", []), list(dict.fromkeys(d.get("penjaga", []))), d.get("bos", ""))
+
+
+def area_dari_monster():
+    h = {}
+    for peta in GAME["map"]:
+        biasa, penjaga, bos = isi_area(peta)
+        for m in [*biasa, *penjaga, bos]:
+            if m:
+                h.setdefault(m, []).append(peta)
+    return h
+
+
+def nama_monster(m):
+    n = GAME["monster"][m]["nama"]
+    return NAMA_SHEET.get(n, n)
+
+
+def susun_di_game():
+    """Per kategori: slug nama -> (keterangan, rincian) untuk yang sudah ada di game."""
+    h = {k: {slug(n): (t, []) for n, t in d.items()} for k, d in CATATAN.items()}
+    peta = GAME["map"]
+    area = lambda daftar: ", ".join(tautan("area", peta[x]["nama"]) for x in daftar)
+    di = area_dari_monster()
+    khas_di = {}
+    for x, d in peta.items():
+        for r in d["khas"]:
+            khas_di.setdefault(r, []).append(x)
+
+    h["skill"] = {}
+    for s in GAME["skill"].values():
+        if s["khas"] or s["peran"] == "Dasar":
+            continue
+        h["skill"][slug(s["nama"])] = ("Terbuka dari awal. " if s["lvl"] <= 1 else f"Terbuka di level {s['lvl']}. ") + s["teks"], [
+            ["Tenaga", "" if s["peran"] == "Aura" else angka(s["t"]) if s["t"] else "Gratis"], ["Cooldown", "" if s["peran"] == "Aura" else f"{angka(s['cd'])} detik" if s["cd"] else "Tanpa cooldown"], ["Efek khas level 5", s["puncak"]]]
+
+    h["racikan"] = {}
+    for i, r in GAME["racikan"].items():
+        if r["pulau"] == "E":
+            teks = "Hanya jatuh di Retakan tingkat 3 ke atas. Tidak bisa dibuat."
+        else:
+            teks = f"Jatuh di {PULAU[r['pulau']]}, paling sering dari monster Langka di {area(khas_di[i])}. Bisa juga dibuat di Tukang Racik."
+        if i == "racun":
+            teks = "Racikan pertama lo, hadiah quest [[quest/retakan-di-kampung-ciliwung|Retakan di Kampung Ciliwung]]. " + teks
+        w = [[f"Di skill {k}", a if a == b else f"Lv1: {a}. Lv5: {b}."] for k in WUJUD if k in r["wujud"] for a, b in [r["wujud"][k]]]
+        h["racikan"][slug(r["nama"])] = teks, w
+
+    h["profesi"] = {}
+    for i, p in GAME["profesi"].items():
+        if not i:
+            continue
+        khas = GAME["skill"][p["khas"]]
+        ubah = [f"{tautan('skill', GAME['skill'][k]['nama'])}: {t}" for k, t in p["ubah"].items()]
+        teks = "Pilih satu dari lima kartu gratis Coach Yanti di level 5, atau dapat dari monster Langka, bos, dan quest." if p["nama"] in KARTU_AWAL else "Kartunya jatuh dari monster Langka dan bos, atau jadi hadiah quest."
+        h["profesi"][slug(p["nama"])] = teks, [["Mengubah skill", ubah], ["Skill khas", f"{khas['nama']}. {khas['teks'].split('. ', 1)[-1]}"], ["Bonus lain", p["lain"]]]
+
+    h["unik"] = {}
+    for u in GAME["unik"].values():
+        a = u["asal"]
+        dari = "bos Retakan tingkat 3 ke atas" if a == "E" else f"monster Langka di {PULAU[a]}" if a in PULAU else "semua monster Langka" if not a else f"{tautan('monster', nama_monster(a))}"
+        h["unik"][slug(u["nama"])] = f"Jatuh dari {dari}, mulai level {u['lvl']}.", [["Efek", u["teks"]]]
+
+    gear = {slug(g[0]): (f"Jatuh mulai level {g[2]}.", []) for g in GAME["gear"]}
+    h["gear"] = {**gear, **h["gear"]}
+
+    for i, m in GAME["monster"].items():
+        if i in PENDAMPING:
+            continue
+        tempat = di.get(i, [])
+        teks = CATATAN["monster"].get(m["nama"], "")
+        if nama_monster(i) != m["nama"]:
+            teks = f"Di game namanya {m['nama']}. {teks}".strip()
+        if tempat:
+            teks = f"{teks} Ada di {area(tempat)}.".strip()
+        if i == "kristal":
+            teks = "Muncul saat melawan Tetua Gajah. Hancurkan supaya dia bebas."
+        jurus = [f"{p}% HP, {j[0]}: {j[1]}." for p, j in zip([75, 50, 25], m["jurus"])]
+        h["monster"][slug(nama_monster(i))] = teks, [["Jurus besar", jurus]] if jurus else []
+
+    h["daerah"] = {slug(p): (f"Bisa didatangi: {area(d)}.", []) for p, d in PROVINSI.items()}
+    for j in GAME["jamu"].values():
+        h["barang"][slug("Jamu " + j["nama"])] = f"{'Terbuka dari awal' if j['lvl'] <= 1 else 'Terbuka di level ' + str(int(j['lvl']))}, ganti gratis di Warung. {j['teks']}", []
+    return h
+
+
+KARTU_AWAL = {"Satpam", "Petinju", "Driver Ojol", "Dokter / Perawat", "Tukang Las"}
+DI_GAME = susun_di_game()
+
+
+def dari_game(hasil):
+    """Entri yang tidak ada di sheet: area, quest, dan monster tambahan."""
+    h = []
+    peta, mon, npc = GAME["map"], GAME["monster"], GAME["npc"]
+    ada = {(e["k"], e["id"]) for e in hasil}
+    di = area_dari_monster()
+    ke_mon = lambda daftar: [tautan("monster", nama_monster(m)) for m in daftar]
+    pulau = lambda p: PULAU_SHEET.get(p, p)
+    level = lambda d: f"{d['level'][0]}–{d['level'][1]}"
+
+    for i, m in mon.items():
+        if i in PENDAMPING or ("monster", slug(nama_monster(i))) in ada:
+            continue
+        jenis = "Bos area" if m["bos"] else "Elite" if m["elite"] else "Biasa"
+        tempat = di.get(i, [])
+        x = isi("monster", m["nama"], f"{'Monster biasa' if jenis == 'Biasa' else 'Penjaga' if jenis == 'Elite' else 'Bos'} di {', '.join(peta[t]['nama'] for t in tempat) or 'Way Kambas'}.",
+            {"Pulau": list(dict.fromkeys(pulau(peta[t]["pulau"]) for t in tempat)) or ["Sumatra"], "Jenis": [jenis]}, [["Level", ", ".join(level(peta[t]) for t in tempat)]])
+        h.append(x)
+
+    quest_di = {}
+    for q in GAME["quest"]:
+        for p in dict.fromkeys(q["peta"]):
+            if p in peta:
+                quest_di.setdefault(p, []).append(tautan("quest", q["nama"]))
+    for i, d in peta.items():
+        if i == "retakan":
+            continue
+        biasa, penjaga, bos = isi_area(i)
+        prov = [tautan("daerah", p) for p, x in PROVINSI.items() if i in x]
+        x = isi("area", d["nama"], d["petunjuk"], {"Pulau": [pulau(d["pulau"])], "Jenis": ["Kota" if d["aman"] else "Dungeon" if d["petunjuk"].startswith("Dungeon") else "Area"]}, [
+            ["Level monster", "" if d["aman"] else level(d)], ["Provinsi", prov], ["Monster", ke_mon(biasa)], ["Penjaga", ke_mon(penjaga)], ["Bos", ke_mon([bos] if bos else [])],
+            ["Racikan khas", [tautan("racikan", GAME["racikan"][r]["nama"]) for r in d["khas"]]], ["Quest", quest_di.get(i, [])],
+            ["Warga", [f"{npc[o][0]}: {npc[o][1]}" for o in d.get("orang", WARGA_JAKARTA) if o in npc] if d["aman"] else ""]])
+        x["p"] = ""
+        h.append(x)
+
+    babak = {"q2": "Babak 2: Sumatra", "h2": "Babak 2: Sumatra", "q3": "Babak 3: Kalimantan", "h3": "Babak 3: Kalimantan", "q4": "Babak 4: Bali sampai Sulawesi", "h4": "Babak 4: Bali sampai Sulawesi", "q5": "Babak 5: Maluku dan Papua", "h5": "Babak 5: Maluku dan Papua"}
+    nama_quest = {q["id"]: q["nama"] for q in GAME["quest"]}
+    for q in GAME["quest"]:
+        langkah = []
+        for t in q["langkah"]:
+            for a, b in TOMBOL.items():
+                t = t.replace(a, b)
+            langkah.append(t)
+        w = q["hadiah"]
+        hadiah = [f"{int(w['exp'])} EXP", f"{int(w['gold'])} gold"]
+        if "racikan" in w:
+            hadiah.append("1 racikan acak" if w["racikan"] == "acak" else tautan("racikan", GAME["racikan"][w["racikan"]]["nama"]))
+        for k, n in [("kartu", "kartu profesi"), ("inti", "Inti Elite"), ("bahan", "bahan umum"), ("kunci", "Kunci Retakan")]:
+            if k in w:
+                hadiah.append(f"{int(w[k])} {n}")
+        if "gear" in w:
+            hadiah.append("Rompi Relawan" if w["gear"] == "rompi_relawan" else "1 gear")
+        x = isi("quest", q["nama"], q["jurnal"], {"Babak": [babak.get(q["id"][:2], "Babak 1: Jawa")], "Jenis": ["Harian" if q["harian"] else "Cerita"]},
+            [["Dari", npc[q["pemberi"]][0]], ["Langkah", langkah], ["Hadiah", hadiah], ["Setelah quest", [tautan("quest", nama_quest[s]) for s in q["syarat"]]]])
+        x["p"] = ""
+        h.append(x)
+    return h
 
 
 def main(berkas):
@@ -131,11 +316,12 @@ def main(berkas):
         biaya = angka(r[12])
         hasil.append(isi("skill", nama, bersih(efek), {"Wilayah": [wil], "Terbuka": [f"Level {tier}"], "Peran": [peran], "Damage": pecah(dmg), "Pulih": pecah(r[8], r"\+")}, [
             ["Tag", bersih(tag)],
-            ["Damage dasar", f"{angka(r[10])} di skill level 1, {angka(r[16])} di level 10" if angka(r[10]) not in ("", "-") else ""],
+            ["Damage dasar", f"{angka(r[10])} di skill level 1, {angka(r[16])} di level 5" if angka(r[10]) not in ("", "-") else ""],
             ["Efek dasar", angka(r[11])],
             ["Tenaga", (biaya if "%" in biaya else biaya) + (" (dicadangkan selama dipasang)" if aura else "") if biaya not in ("", "0") else "Gratis"],
             ["Cooldown", f"{angka(r[13])} detik" if r[13] else "Tanpa cooldown"],
             ["Durasi", f"{angka(r[14])} detik" if r[14] else ""], ["Radius", f"{angka(r[15])} m" if r[15] else ""],
+            ["Naik level", [f"Lv{i + 2}: {bersih(x)}" for i, x in enumerate(r[17:21]) if x] + ([f"Lv5, efek khas: {bersih(r[21])}"] if r[21] else [])],
             ["Diubah profesi", diubah.get(nama, "")], ["Slot racikan tambahan", slot],
         ], f"Terbuka di level {tier}, lalu beli pakai poin skill." + (" Tiap wilayah punya 2 ultimate, pilih 1." if peran == "Ultimate" else " Bebas diambil siapa saja, tanpa syarat stat atau profesi.")))
 
@@ -179,7 +365,7 @@ def main(berkas):
         hasil.append(isi("gear", r[0], bersih(r[4]), {"Slot": [tanpa_kurung(r[1])], "Fokus": [r[2]]}, [["Level minimal", angka(r[3])], ["Bonus tag", bersih(r[5])]],
             f"Jatuh dari monster mulai level {angka(r[3])}. Rarity: Biasa (tanpa affix), Bagus (1 sampai 2), Langka (3 sampai 5)."))
     for r in T["Affix"]:
-        hasil.append(isi("affix", r[0], bersih(r[5]) or f"Muncul di: {r[2]}.", {"Kelompok": [r[1]]}, [["Slot", r[2]], ["Rentang level 1 sampai 10", bersih(r[3])], ["Rentang level 40 sampai 50", bersih(r[4])]],
+        hasil.append(isi("affix", r[0], bersih(r[5]) or f"Muncul di: {r[2]}.", {"Kelompok": [r[1]], "Jenis bonus": [r[6]] if r[6] else []}, [["Slot", r[2]], ["Rentang level 1 sampai 10", bersih(r[3])], ["Rentang level 40 sampai 50", bersih(r[4])]],
             "Acak di gear Bagus dan Langka. Bisa diganti di Tukang Racik, maksimal 3 kali per item."))
 
     # Monster, dikumpulkan dari peta dan daftar bos
@@ -278,6 +464,8 @@ def main(berkas):
             continue
         hasil.append(isi("rumus", re.sub(r"^\d\.\s*", "", r[0]), bersih(r[1]), {}, [["Catatan", bersih(r[2])]]))
 
+    hasil += dari_game(hasil)
+
     # Aturan profesi dan tampilan ada di Kerangka, bukan di Rumus
     kerangka = {r[0]: r[1] for r in baris(wb, "Kerangka")}
     hasil.append(isi("rumus", "Aturan profesi dan Pengangguran", bersih(kerangka["Profesi"]), {}, [["Cara dapat", bersih(kerangka["Profesi: cara dapat"])]]))
@@ -289,12 +477,12 @@ def main(berkas):
     hasil.append(isi("rumus", "Tingkat monster", bersih(kerangka["Monster: tingkat"]), {}, [["Pengali", tingkat], ["Charge jamu per kill", charge], ["Sebaran", bersih(t_sebaran)]]))
     hasil.append(isi("rumus", "Sifat monster Elite dan Langka", "Elite membawa 1 sampai 2 sifat, Langka 2 sampai 4.", {}, [[r[0], bersih(r[1])] for r in t_sifat]))
 
-    # Pemeriksaan: tautan harus punya tujuan, id harus unik, dan daftar prototipe harus cocok
+    # Pemeriksaan: tautan harus punya tujuan, id harus unik, dan isi game harus punya halaman
     ada = [f"{e['k']}/{e['id']}" for e in hasil]
     galat = [f"id ganda: {x}" for x in set(ada) if ada.count(x) > 1]
     teks = json.dumps(hasil, ensure_ascii=False)
     galat += [f"tautan putus: {x}" for x in set(re.findall(r"\[\[([^|\]\[]+)\|", teks)) - set(ada)]
-    galat += [f"prototipe tidak cocok: {k}/{n}" for k, d in PROTO.items() for n in d if f"{k}/{slug(n)}" not in ada]
+    galat += [f"isi game tanpa halaman: {k}/{n}" for k, d in DI_GAME.items() for n in d if f"{k}/{n}" not in ada]
     galat += [f"menyebut tab sheet: {x}" for x in re.findall(r".{20}\btab [A-Z]\w+", teks)]
     if galat:
         print("\n".join(sorted(galat)))

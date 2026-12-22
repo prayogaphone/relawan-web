@@ -6,6 +6,8 @@ const KATEGORI = {
   gear: ["Gear biasa", "Dasar semua gear non-unik. Rarity menentukan jumlah bonus acaknya."],
   affix: ["Bonus gear", "Bonus acak (affix) yang bisa muncul di gear Bagus dan Langka."],
   monster: ["Monster & bos", "Hewan dan alam Indonesia yang bermutasi karena retakan."],
+  area: ["Area", "6 kota dan 37 area yang sudah bisa didatangi, berikut monster, bos, dan racikan khasnya."],
+  quest: ["Quest", "Quest cerita kelima babak dan quest harian, dengan langkah dan hadiahnya."],
   daerah: ["Daerah", "38 provinsi dengan monster, bos, dan jatuhannya."],
   dungeon: ["Dungeon & raid", "Konten party sampai 5 orang."],
   barang: ["Jamu & bahan", "Barang habis pakai, bahan, dan mata uang."],
@@ -27,26 +29,23 @@ const cocokSaring = (e) => (!proto || e.p !== undefined) && Object.entries(pilih
 
 function labelEntri(e) {
   const f = e.f, a = [];
-  for (const n of ["Terbuka", "Peran", "Jenis", "Slot", "Pulau", "Kelompok", "Kategori", "Jalur"]) if (f[n]) a.push(f[n].join(", "));
+  for (const n of ["Babak", "Terbuka", "Peran", "Jenis", "Slot", "Pulau", "Kelompok", "Kategori", "Jalur"]) if (f[n]) a.push(f[n].join(", "));
   if (e.k === "profesi" || (e.k === "skill" && f.Wilayah)) a.unshift(f.Wilayah.join(" + "));
   if (e.k === "gear") a.push(f.Fokus[0]);
   return a.join(", ");
 }
 
 function rinci(e) {
-  let h = "";
-  if (e.g || e.p) {
-    h += '<div class="dapat">';
-    if (e.g) h += `<strong>${e.k === "monster" ? "Lokasi" : "Cara dapat"}</strong><p>${taut(e.g)}</p>`;
-    if (e.p) h += `<strong>Di game sekarang</strong><p>${taut(e.p)}</p>`;
-    h += "</div>";
-  }
-  const baris = e.d.map(([n, v]) => {
+  const baris = (d) => d.map(([n, v]) => {
     const isi = !Array.isArray(v) ? taut(v) : v.length === 1 ? taut(v[0]) : `<ul>${v.map((x) => `<li>${taut(x)}</li>`).join("")}</ul>`;
     const pendek = !Array.isArray(v) && v.length < 24;
     return `<div${pendek ? ' class="pendek"' : ""}><dt>${aman(n)}</dt><dd>${isi}</dd></div>`;
-  });
-  return h + (baris.length ? `<dl>${baris.join("")}</dl>` : "");
+  }).join("");
+  const isi = e.d.length ? `<dl>${baris(e.d)}</dl>` : "";
+  const dapat = e.g ? `<p>${taut(e.g)}</p>` : "";
+  if (!e.p) return (dapat && `<div class="dapat"><strong>${e.k === "monster" ? "Lokasi" : "Cara dapat"}</strong>${dapat}</div>`) + isi;
+  const kini = `<div class="dapat"><strong class="kini">Di game sekarang</strong><p>${taut(e.p)}</p>${e.pd ? `<dl>${baris(e.pd)}</dl>` : ""}</div>`;
+  return kini + (dapat || isi ? `<strong class="nanti">Di rancangan game penuh</strong>${dapat}${isi}` : "");
 }
 
 function buatEntri(e) {
@@ -169,7 +168,7 @@ async function mulai() {
     return;
   }
   for (const e of data) {
-    e.cari = [e.n, e.t, e.g || "", e.p || "", ...Object.values(e.f).flat(), ...e.d.flatMap(([n, v]) => [n, ...[v].flat()])].map(polos).join(" ").toLowerCase();
+    e.cari = [e.n, e.t, e.g || "", e.p || "", ...Object.values(e.f).flat(), ...[...e.d, ...(e.pd || [])].flatMap(([n, v]) => [n, ...[v].flat()])].map(polos).join(" ").toLowerCase();
     indeks.set(`${e.k}/${e.id}`, e);
   }
   for (const [k, [n]] of Object.entries(KATEGORI)) {

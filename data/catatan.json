@@ -1,0 +1,54 @@
+{
+ "monster": {
+  "Tikus Got": "Menggigit dari dekat, datang bergerombol.",
+  "Biawak": "Menerkam setelah ancang-ancang. Dodge saat dia berhenti.",
+  "Biawak Kali": "Muncul di gelombang terakhir tiap retakan, dan menjaga beberapa tempat.",
+  "Raja Biawak Ciliwung": "Di Plaza Tugu, setelah semua retakan di sana ditutup. Jurus baru keluar di 75%, 50%, dan 25% HP.",
+  "Kecoak Gas": "Lingkaran merah berarti dia akan meledak. Bunuh duluan atau lari keluar lingkaran.",
+  "Kelelawar Kota": "Menembak dari jauh, dan bisa turun tiba-tiba dari atas.",
+  "Dukun Retakan": "Menemani kelompok monster dan memanggil tikus.",
+  "Tunas Retakan": "Menemani kelompok monster. Hancurkan duluan supaya yang lain berhenti pulih.",
+  "Kodok Got": "Di Gorong-gorong. Bersembunyi, lalu menerkam saat lo mendekat.",
+  "Ular Got": "Di Gorong-gorong. Bersembunyi, dan gigitannya meracuni.",
+  "Induk Tikus": "Elite di Gorong-gorong.",
+  "Raja Tikus Got": "Terbuka setelah dua katup diputar. Saat muncul tulisan AIR NAIK, berdiri di atas pipa kuning."
+ },
+ "dungeon": {
+  "Gorong-gorong Jakarta": "Masuk dari Pasar Senja setelah bicara dengan Engkong Jaya. Dimainkan sendirian. Isinya Kodok Got, Ular Got, dan Induk Tikus. Putar dua katup untuk membuka sarang Raja Tikus Got.",
+  "Rawa Gambut Berkabut": "Masuk dari Hutan Kerinci. Dimainkan sendirian. Buka dua pintu air untuk memadamkan jalannya, lalu lawan Raksasa Asap Gambut.",
+  "Gua Karst Sangkulirang": "Masuk dari Pasar Terapung Lok Baintan. Dimainkan sendirian. Sentuh dua lukisan tangan yang menyala, lalu lawan Kelelawar Purba.",
+  "Kapal Pinisi Terkutuk": "Masuk dari Dermaga Pinisi. Dimainkan sendirian. Lepas dua jangkar untuk membuka geladak, lalu lawan Kapten Bajak Laut Retakan.",
+  "Palung Laut Banda": "Masuk dari Kepulauan Banda. Dimainkan sendirian. Nyalakan dua pompa udara, lalu lawan Cumi Raja Palung."
+ },
+ "barang": {
+  "Kunci Retakan (tingkat 1–10)": "Setelah Raja Biawak tumbang: Warung 250 gold, Tukang Racik, atau jatuh dari bos dan kadang dari monster Langka. Tingkatnya tidak dibatasi.",
+  "Racikan (bagian tubuh monster)": "Kebanyakan berasal dari pulau tempat lo bermain. Lebih sering jatuh dari monster Langka dan bos.",
+  "Tulang Retakan": "Di game, semua bahan umum digabung jadi satu per pulau, misalnya Bahan Jawa dan Bahan Sumatra.",
+  "Sisik Retakan": "Di game, semua bahan umum digabung jadi satu per pulau.",
+  "Lendir Retakan": "Di game, semua bahan umum digabung jadi satu per pulau.",
+  "Bulu Retakan": "Di game, semua bahan umum digabung jadi satu per pulau.",
+  "Kartu Profesi": "Kartu pertama dari Coach Yanti, lainnya dari quest, monster Langka, dan bos. Profesi yang belum terbuka lebih sering jatuh. Bisa dijual 150 gold.",
+  "Gold": "Dari monster, peti, quest, dan jual gear.",
+  "Inti Elite": "Dari bos, monster Langka, peti, quest, dan melebur gear Langka atau Unik.",
+  "Inti Retakan Murni": "Dari bos Retakan tingkat 5 ke atas."
+ },
+ "resep": {
+  "Racik acak": "100 gold x level, 10 bahan umum, 1 Inti Elite. Hasilnya kebanyakan khas pulau itu.",
+  "Racik pilihan": "300 gold x level, 25 bahan umum dari pulau asal racikannya, 3 Inti Elite.",
+  "Lebur racikan dobel": "Gratis.",
+  "Ganti 1 affix": "50 gold x level barang dan 5 bahan umum, maksimal 3 kali per gear. Penggantinya selalu dari kelompok yang sama, Utama atau Pelengkap.",
+  "Naik rarity": "200 gold x level barang, 10 bahan umum, 3 Inti Elite.",
+  "Kunci Retakan tingkat 1": "Setelah Raja Biawak tumbang: 20 bahan umum dan 1 Inti Elite.",
+  "Gabung Kunci Retakan": "3 kunci setingkat dan 1000 gold x tingkatnya.",
+  "Buka slot racikan ke-3": "500 gold x level, 5 Inti Elite, dan 1 Inti Retakan Murni. Satu kali per skill, berlaku selamanya.",
+  "Lebur gear Biasa": "",
+  "Lebur gear Bagus": "",
+  "Lebur gear Langka": "",
+  "Lebur gear Unik": ""
+ },
+ "gear": {
+  "Pentungan": "Gratis dari quest Senjata Posko di awal. Juga jatuh dari monster.",
+  "Ketapel": "Gratis dari quest Senjata Posko di awal. Juga jatuh dari monster.",
+  "Tongkat Mantra": "Gratis dari quest Senjata Posko di awal. Juga jatuh dari monster."
+ }
+}
