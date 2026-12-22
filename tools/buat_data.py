@@ -100,12 +100,10 @@ def isi(kat, nama, teks, saring, detail, dapat="", cari=""):
 
 def main(berkas):
     wb = openpyxl.load_workbook(berkas, data_only=True)
-    T = {n: baris(wb, n) for n in ["Skill", "Racikan", "Profesi", "Gear Unik", "Gear Base", "Affix", "Peta", "Pulau & Raid", "Konsumsi & Bahan", "Crafting", "Build Sinergi", "Rumus"]}
+    T = {n: baris(wb, n) for n in ["Skill", "Racikan", "Profesi", "Gear Unik", "Gear Base", "Affix", "Peta", "Pulau & Raid", "Konsumsi & Bahan", "Crafting", "Rumus"]}
     hasil = []
     nama_skill = {r[0] for r in T["Skill"]}
     nama_unik = {tanpa_kurung(r[0]) for r in T["Gear Unik"]}
-    nama_racikan = {r[0] for r in T["Racikan"]}
-    nama_profesi = {r[0] for r in T["Profesi"]}
 
     # Hubungan antar tabel
     diubah = {}
@@ -114,10 +112,6 @@ def main(berkas):
             m = re.match(r"-?\s*([^:]+):\s*(.+)", b)
             if m and m[1].strip() in nama_skill:
                 diubah.setdefault(m[1].strip(), []).append(f"{tautan('profesi', r[0])}: {m[2]}")
-    build_dari = {}
-    for r in T["Build Sinergi"]:
-        for x in [r[1]] + pecah(r[2]) + pecah(r[3]) + pecah(r[4]):
-            build_dari.setdefault(tanpa_kurung(x), []).append(tautan("build", r[0]))
     racikan_di = {}
     for r in T["Peta"]:
         for x in pecah(r[9], ";"):
@@ -142,7 +136,7 @@ def main(berkas):
             ["Tenaga", (biaya if "%" in biaya else biaya) + (" (dicadangkan selama dipasang)" if aura else "") if biaya not in ("", "0") else "Gratis"],
             ["Cooldown", f"{angka(r[13])} detik" if r[13] else "Tanpa cooldown"],
             ["Durasi", f"{angka(r[14])} detik" if r[14] else ""], ["Radius", f"{angka(r[15])} m" if r[15] else ""],
-            ["Diubah profesi", diubah.get(nama, "")], ["Slot racikan tambahan", slot], ["Contoh build", build_dari.get(nama, "")],
+            ["Diubah profesi", diubah.get(nama, "")], ["Slot racikan tambahan", slot],
         ], f"Terbuka di level {tier}, lalu beli pakai poin skill." + (" Tiap wilayah punya 2 ultimate, pilih 1." if peran == "Ultimate" else " Bebas diambil siapa saja, tanpa syarat stat atau profesi.")))
 
     # Racikan
@@ -161,7 +155,7 @@ def main(berkas):
             dapat += " Bisa juga dibuat di Tukang Racik."
         hasil.append(isi("racikan", nama, f"{bersih(r[3])}. Di skill Serang: {contoh[:1].lower() + contoh[1:]}", {"Pulau": pulau, "Kata kunci": pecah(r[12])},
             [["Di skill Serang", r[4]], ["Di skill Area", r[5]], ["Di skill Gerak", r[6]], ["Di Aura", r[7]], ["Di Buff", r[8]], ["Di Debuff/Utilitas", r[9]], ["Di Bertahan/Support", r[10]],
-             ["Naik level", bersih(r[11])], ["Bahan", bersih(r[2])], ["Contoh build", build_dari.get(nama, "")]], dapat))
+             ["Naik level", bersih(r[11])], ["Bahan", bersih(r[2])]], dapat))
 
     # Profesi
     for r in T["Profesi"]:
@@ -170,7 +164,7 @@ def main(berkas):
             m = re.match(r"-?\s*([^:]+):\s*(.+)", b)
             ubah.append(f"{tautan('skill', m[1].strip()) if m[1].strip() in nama_skill else m[1].strip()}: {m[2]}" if m else b.lstrip("- "))
         hasil.append(isi("profesi", r[0], bersih(r[4]), {"Wilayah": pecah(r[1], r"\+"), "Kata kunci": pecah(r[6])},
-            [["Menguatkan", bersih(r[2])], ["Mengubah skill", ubah], ["Skill khas", f"{bersih(r[4])} ({r[8]})"], ["Pasif pemulihan", bersih(r[7])], ["Contoh build", build_dari.get(r[0], "")]],
+            [["Menguatkan", bersih(r[2])], ["Mengubah skill", ubah], ["Skill khas", f"{bersih(r[4])} ({r[8]})"], ["Pasif pemulihan", bersih(r[7])]],
             bersih(r[5]) + " Kartu yang belum dipakai juga bisa dibeli dari pemain lain."))
 
     # Gear unik
@@ -178,7 +172,7 @@ def main(berkas):
         nama = tanpa_kurung(r[0])
         slot = pecah(r[4])
         hasil.append(isi("unik", nama, bersih(r[3]), {"Slot": [tanpa_kurung(r[1])], "Kata kunci": pecah(r[6])},
-            [["Slot", r[1]], ["Level minimal", angka(r[2])], ["Angka", bersih(r[7])], ["Tambahan slot racikan", [tautan("skill", x) if x in nama_skill else x for x in slot]], ["Contoh build", build_dari.get(nama, "")]],
+            [["Slot", r[1]], ["Level minimal", angka(r[2])], ["Angka", bersih(r[7])], ["Tambahan slot racikan", [tautan("skill", x) if x in nama_skill else x for x in slot]]],
             bersih(r[5]) + "."))
 
     for r in T["Gear Base"]:
@@ -278,11 +272,6 @@ def main(berkas):
         if r[1] != "Aturan":
             gold = bersih(r[3])
             hasil.append(isi("resep", r[0], bersih(r[4]), {"Kategori": [r[1]]}, [["Bahan", bersih(r[2])], ["Biaya gold", gold], ["Batasan", bersih(r[5]).replace("—", "")]], "Tukang Racik di semua kota hub."))
-    for r in T["Build Sinergi"]:
-        def taut(x, kat, ada):
-            return [tautan(kat, tanpa_kurung(y)) if tanpa_kurung(y) in ada else y for y in pecah(x)]
-        hasil.append(isi("build", r[0], bersih(r[6]), {"Kata kunci": pecah(r[5])},
-            [["Profesi", taut(r[1], "profesi", nama_profesi)], ["6 skill", taut(r[2], "skill", nama_skill)], ["Racikan inti", taut(r[3], "racikan", nama_racikan)], ["Gear unik inti", taut(r[4], "unik", nama_unik)]]))
     for r in T["Rumus"]:
         # Lewati kalkulator contoh hitung: judulnya, baris Masukan, dan baris yang isinya angka.
         if r[0].startswith("Contoh hitung") or r[0] == "Masukan" or isinstance(r[1], (int, float)):

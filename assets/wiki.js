@@ -10,7 +10,6 @@ const KATEGORI = {
   dungeon: ["Dungeon & raid", "Konten party sampai 5 orang."],
   barang: ["Jamu & bahan", "Barang habis pakai, bahan, dan mata uang."],
   resep: ["Resep racik", "Yang bisa dibuat di Tukang Racik."],
-  build: ["Contoh build", "Gabungan skill, racikan, profesi, dan gear yang saling menguatkan."],
   rumus: ["Rumus & aturan", "Cara game menghitung damage, HP, dan pertahanan, plus aturan dasar."],
 };
 const URUT_ABJAD = new Set(["Kata kunci"]);

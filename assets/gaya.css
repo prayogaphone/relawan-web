@@ -94,6 +94,89 @@ kbd { font: 700 1.05rem var(--isi); background: var(--panel); border: 2px solid 
   .isi-halaman > nav ul { display: block; }
 }
 
+/* Cara main bergambar */
+.kepala p { font-size: clamp(1.25rem, 2vw, 1.45rem); }
+.cerita > section { padding-block: 34px; }
+.cerita h2 + p { margin-top: 12px; }
+.cerita h3 { margin-top: 26px; }
+.cerita ul, .cerita ol { list-style: none; margin: 0; padding: 0; }
+.ik { width: 1em; height: 1em; fill: currentColor; flex: none; }
+.awal { display: grid; grid-template-columns: minmax(110px, 190px) minmax(0, 1fr); gap: 20px 44px; align-items: center; }
+.awal p + p { margin-top: 12px; }
+.tahap { margin-top: 20px; }
+.tahap img { border-radius: 6px 6px 0 0; border-bottom: 0; }
+.tahap figcaption { margin: 0; color: var(--teks); background: var(--panel); border: 2px solid var(--garis); border-radius: 0 0 6px 6px; padding: 14px 20px 16px; }
+.ukur { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 20px; margin-top: 8px; }
+.ukur strong { font-size: 1.6rem; line-height: 1.1; color: var(--emas); }
+.ukur > span:last-child { color: var(--redup); }
+.batang { display: flex; height: 18px; background: var(--malam); border-radius: 4px; overflow: hidden; }
+.b-skill { background: var(--int); } .b-racikan { background: #ff7a2f; } .b-profesi { background: var(--emas); } .b-equipment { background: var(--hidup); }
+.wilayah { display: grid; gap: 0 32px; margin-top: 4px; }
+.wilayah ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.skill { display: grid; justify-items: center; gap: 6px; font-size: 1.08rem; line-height: 1.15; text-align: center; text-decoration: none; }
+.skill span { color: var(--teks); }
+.skill small { color: var(--redup); }
+.skill .ik { width: 60px; height: 60px; padding: 9px; color: #fff; border: 2px solid var(--garis); border-radius: 6px; background: #1f4468; }
+.skill.STR .ik { background: #7a2f1b; } .skill.AGI .ik { background: #235c33; }
+a.skill:hover .ik { border-color: var(--emas); }
+.rac { display: inline-flex; align-items: center; gap: 6px; color: var(--w); font-size: 1.1rem; line-height: 1.2; text-decoration: none; }
+.rac:hover { text-decoration: underline; }
+.tambah { display: grid; gap: 14px; margin-top: 16px !important; }
+.tambah li { display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; gap: 10px 16px; background: var(--panel); border-radius: 6px; padding: 18px 14px; }
+.tambah b { color: var(--redup); font-size: 1.6rem; }
+.tambah p { grid-column: 1 / -1; text-align: center; font-weight: 700; font-size: 1.3rem; }
+.orang { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 16px; margin-top: 26px !important; }
+.orang li { flex: 1 1 150px; text-align: center; }
+.orang img { width: 130px; margin-inline: auto; }
+.orang h3 { margin-top: 8px; }
+.orang p { line-height: 1.25; }
+.slot { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 10px; margin-top: 22px !important; }
+.slot li { display: grid; justify-items: center; gap: 4px; font-size: 1.08rem; text-align: center; color: var(--redup); }
+.slot .ik { width: 44px; height: 44px; color: var(--teks); }
+.langka { display: grid; gap: 14px 24px; margin-top: 24px !important; }
+.langka li { border-top: 4px solid var(--w); padding-top: 8px; line-height: 1.3; }
+.langka strong { display: block; color: var(--w); font-size: 1.35rem; }
+.build { display: grid; gap: 8px 40px; background: var(--panel); border-radius: 6px; padding: 24px; margin-top: 24px; }
+.build .tokoh { width: 130px; margin-inline: auto; }
+.build h3 { margin: 0; font: 400 1.7rem var(--judul); color: var(--emas); }
+.rantai { counter-reset: n; display: grid; gap: 12px 30px; margin-top: 16px !important; }
+.rantai li { counter-increment: n; position: relative; padding-left: 40px; line-height: 1.3; }
+.rantai li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--retak); color: var(--malam); font-weight: 700; text-align: center; line-height: 28px; }
+.pasang { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 20px 12px; margin-top: 24px !important; }
+.pasang li { display: grid; justify-items: center; align-content: start; gap: 8px; }
+.dua-rac { display: grid; gap: 4px; }
+.cari { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+.cari .ik { width: 32px; height: 32px; color: var(--hidup); }
+.banding { margin: 18px 0 0; display: grid; gap: 8px; }
+.banding dt { color: var(--redup); font-size: 1.1rem; }
+.banding dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 3ch; align-items: center; gap: 14px; }
+.banding dd b { font-size: 1.4rem; line-height: 1; }
+.banding i { display: block; height: 16px; background: var(--redup); border-radius: 4px; }
+.banding .jadi i { background: var(--emas); } .banding .jadi dd { color: var(--emas); }
+.kecil { font-size: 1.08rem; margin-top: 16px; }
+.kunci { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px 36px; margin-top: 18px !important; }
+.kunci li { display: flex; align-items: center; gap: 14px; }
+.kunci li > span { display: flex; gap: 5px; flex: none; }
+.kunci kbd { font-size: 1.25rem; padding: 3px 12px; }
+@media (min-width: 760px) {
+  .wilayah, .tambah { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .langka { grid-template-columns: 1fr 1fr 1fr 2fr; }
+  .slot { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .rantai { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .build { grid-template-columns: 150px minmax(0, 1fr); align-items: center; padding: 28px 32px; }
+  .build .tokoh { width: 150px; }
+}
+@media (max-width: 520px) {
+  .awal { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; }
+  .tahap img { height: 210px; object-fit: cover; object-position: 9% 40%; }
+  .tahap figcaption { padding: 12px 14px; }
+  .ukur { grid-template-columns: 1fr auto; } .batang { grid-column: 1 / -1; }
+  .orang li { flex: 0 1 calc(33.3% - 11px); } .orang img { width: 88px; } .orang p { font-size: 1.08rem; }
+  .slot { grid-template-columns: repeat(5, minmax(0, 1fr)); } .slot li { font-size: 1rem; line-height: 1.15; align-content: start; }
+  .build .tokoh { width: 92px; }
+  .build { padding: 20px 16px; }
+}
+
 /* Wiki */
 .wiki { display: grid; gap: 0 40px; padding-bottom: 80px; }
 .wiki > * { min-width: 0; }
