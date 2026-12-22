@@ -6,7 +6,7 @@ Kode game ada di repo lain yang private. Jangan taruh kode atau aset mentah game
 
 ## Merilis versi game baru
 
-1. Taruh zip berisi `Relawan.exe` di `unduh/`, misalnya `unduh/Relawan-0.4.0-windows.zip`, dan hapus zip versi lama. Batas GitHub 100 MB per berkas.
+1. Taruh zip berisi `Relawan.exe` di `unduh/`, misalnya `unduh/Relawan-0.4.1-windows.zip`, dan hapus zip versi lama. Batas GitHub 100 MB per berkas.
 2. Ganti nama berkas dan tulisan versi di `index.html` dan `cara-main.html` (cari nomor versi lama).
 3. Sesuaikan isi `cara-main.html`, daftar "Yang bisa dimainkan sekarang" di `index.html`, dan `data/prototipe.json`, lalu buat ulang data wiki.
 
