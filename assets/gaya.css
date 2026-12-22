@@ -1,21 +1,21 @@
 /* Warna dan bentuk mengikuti launcher dan panel di dalam game. */
-@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url(font/barlow-condensed-latin-500-normal.woff2) format("woff2"); }
-@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(font/barlow-condensed-latin-700-normal.woff2) format("woff2"); }
-@font-face { font-family: "Bowlby One SC"; font-display: swap; src: url(font/bowlby-one-sc-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fira Sans Condensed"; font-weight: 500; font-display: swap; src: url(font/fira-sans-condensed-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fira Sans Condensed"; font-weight: 700; font-display: swap; src: url(font/fira-sans-condensed-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Almendra"; font-weight: 700; font-display: swap; src: url(font/almendra-latin-700-normal.woff2) format("woff2"); }
 
 :root {
   color-scheme: dark;
   --malam: #1b1626; --panel: #2a2338; --panel-terang: #3a3050; --garis: #4c4064;
   --teks: #fff4de; --redup: #b9b0c9; --emas: #ffd76a; --retak: #c79bff; --hidup: #8fe3a0;
   --str: #ff8a66; --agi: #7fd38c; --int: #82b4f7;
-  --judul: "Bowlby One SC", "Arial Black", sans-serif;
-  --isi: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --judul: "Almendra", Georgia, serif;
+  --isi: "Fira Sans Condensed", "Arial Narrow", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--malam); color: var(--teks); font: 500 1.25rem/1.45 var(--isi); }
-h1, h2 { font-family: var(--judul); font-weight: 400; line-height: 1.1; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); color: var(--emas); }
+body { margin: 0; background: var(--malam); color: var(--teks); font: 500 1.15rem/1.5 var(--isi); }
+h1, h2 { font-family: var(--judul); font-weight: 700; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 3.8vw, 2.7rem); color: var(--emas); }
 h3 { font-size: 1.5rem; line-height: 1.2; margin: 0; }
 p { margin: 0; max-width: 62ch; text-wrap: pretty; }
 a { color: var(--emas); text-underline-offset: .18em; }
@@ -28,7 +28,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .atas { position: sticky; top: 0; z-index: 5; background: var(--malam); border-bottom: 2px solid var(--garis); }
 .atas .lebar { display: flex; align-items: center; gap: 8px 28px; min-height: 62px; }
-.merek { font: 400 1.5rem var(--judul); color: var(--emas); text-decoration: none; margin-right: auto; }
+.merek { font: 700 1.9rem var(--judul); color: var(--emas); text-decoration: none; margin-right: auto; }
 .atas nav { display: flex; gap: 4px; }
 .atas nav a { color: var(--teks); text-decoration: none; padding: 10px 14px; border-radius: 6px; }
 .atas nav a:hover { background: var(--panel); }
@@ -42,7 +42,7 @@ img { display: block; max-width: 100%; height: auto; }
 .pembuka > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 60%; z-index: -2; }
 .pembuka::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #1b1626 2%, #1b1626cc 26%, #1b162600 70%); }
 .pembuka .lebar { padding-block: 200px 44px; }
-.pembuka h1 { font-size: clamp(3.2rem, 11vw, 7.5rem); color: var(--emas); line-height: .95; }
+.pembuka h1 img { width: min(620px, 100%); }
 .pembuka p { font-size: clamp(1.35rem, 2.4vw, 1.7rem); line-height: 1.35; margin: 14px 0 26px; max-width: 40ch; }
 .aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 .aksi small { font-size: 1.1rem; color: var(--redup); }
@@ -74,7 +74,7 @@ figcaption { color: var(--redup); margin-top: 8px; }
 
 /* Cara main */
 .kepala { padding-block: 44px 8px; }
-.kepala h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); color: var(--emas); }
+.kepala h1 { font-size: clamp(2.6rem, 6.6vw, 4.2rem); color: var(--emas); }
 .kepala p { margin-top: 12px; }
 .panduan section { padding-block: 26px; }
 .panduan h2 { margin-bottom: 14px; }
@@ -142,7 +142,7 @@ a.skill:hover .ik { border-color: var(--emas); }
 .langka strong { display: block; color: var(--w); font-size: 1.35rem; }
 .build { display: grid; gap: 8px 40px; background: var(--panel); border-radius: 6px; padding: 24px; margin-top: 24px; }
 .build .tokoh { width: 130px; margin-inline: auto; }
-.build h3 { margin: 0; font: 400 1.7rem var(--judul); color: var(--emas); }
+.build h3 { margin: 0; font: 700 1.9rem var(--judul); color: var(--emas); }
 .rantai { counter-reset: n; display: grid; gap: 12px 30px; margin-top: 16px !important; }
 .rantai li { counter-increment: n; position: relative; padding-left: 40px; line-height: 1.3; }
 .rantai li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--retak); color: var(--malam); font-weight: 700; text-align: center; line-height: 28px; }
