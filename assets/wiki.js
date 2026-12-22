@@ -38,7 +38,7 @@ function rinci(e) {
   if (e.g || e.p) {
     h += '<div class="dapat">';
     if (e.g) h += `<strong>${e.k === "monster" ? "Lokasi" : "Cara dapat"}</strong><p>${taut(e.g)}</p>`;
-    if (e.p) h += `<strong>Di prototipe sekarang</strong><p>${taut(e.p)}</p>`;
+    if (e.p) h += `<strong>Di game sekarang</strong><p>${taut(e.p)}</p>`;
     h += "</div>";
   }
   const baris = e.d.map(([n, v]) => {
@@ -54,7 +54,7 @@ function buatEntri(e) {
   d.className = "entri";
   d.id = `${e.k}/${e.id}`;
   const w = e.f.Wilayah?.length === 1 ? e.f.Wilayah[0] : e.f.Fokus?.[0] || "";
-  d.innerHTML = `<summary><span class="nama ${w}">${aman(e.n)}</span><span class="label">${aman(labelEntri(e))}</span>${e.p !== undefined ? '<span class="ada">Ada di prototipe</span>' : ""}<span class="ringkas">${aman(e.t)}</span></summary>`;
+  d.innerHTML = `<summary><span class="nama ${w}">${aman(e.n)}</span><span class="label">${aman(labelEntri(e))}</span>${e.p !== undefined ? '<span class="ada">Sudah ada di game</span>' : ""}<span class="ringkas">${aman(e.t)}</span></summary>`;
   d.addEventListener("toggle", () => {
     if (d.open && !d.querySelector(".rinci")) d.insertAdjacentHTML("beforeend", `<div class="rinci">${rinci(e)}</div>`);
   });
@@ -94,7 +94,7 @@ function gambarSaring() {
   }
   const l = document.createElement("label");
   l.className = "centang";
-  l.innerHTML = '<input type="checkbox"> Hanya yang ada di prototipe';
+  l.innerHTML = '<input type="checkbox"> Hanya yang sudah ada di game';
   l.firstChild.checked = proto;
   l.firstChild.addEventListener("change", (ev) => { proto = ev.target.checked; gambar(); });
   saring.append(l);
