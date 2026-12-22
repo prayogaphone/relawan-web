@@ -10,13 +10,13 @@
 <meta property="og:image" content="https://prayogaphone.github.io/relawan-web/assets/img/judul.jpg">
 <meta name="theme-color" content="#1b1626">
 <link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/gaya.css?v=0.4.5">
+<link rel="stylesheet" href="assets/gaya.css?v=0.4.6">
 </head>
 <body>
 <a class="lompat" href="#isi">Langsung ke isi</a>
 <header class="atas"><div class="lebar"><a class="merek" href="./">Relawan</a><nav aria-label="Utama"><a href="./">Beranda</a><a href="cara-main.html">Cara main</a><a href="wiki.html" aria-current="page">Wiki</a></nav></div></header>
 <main id="isi">
-<div class="lebar kepala"><h1>Panduan lengkap</h1><p class="redup">Semua detail untuk versi 0.4.5. Baru pertama main? Mulai dari <a href="cara-main.html">Cara main</a>.</p></div>
+<div class="lebar kepala"><h1>Panduan lengkap</h1><p class="redup">Semua detail untuk versi 0.4.6. Baru pertama main? Mulai dari <a href="cara-main.html">Cara main</a>.</p></div>
 <div class="lebar isi-halaman">
 <nav aria-label="Isi halaman"><ul><li><a href="#mulai">Sebelum mulai</a></li><li><a href="#kontrol">Kontrol</a></li><li><a href="#babak">Babak 1</a></li><li><a href="#kota">Gang Ronda</a></li><li><a href="#jalan">Pindah tempat</a></li><li><a href="#build">Cara membuat build</a></li><li><a href="#peran">Peran skill</a></li><li><a href="#bertahan">HP, Tenaga, dan mati</a></li><li><a href="#monster">Monster</a></li><li><a href="#bos">Bos</a></li><li><a href="#retakan">Retakan</a></li><li><a href="#tips">Tips</a></li><li><a href="#simpan">Simpanan</a></li></ul></nav>
 <div class="panduan">
@@ -45,7 +45,7 @@
 <section id="kota"><h2>Gang Ronda</h2><p>Monster tidak bisa masuk. Skill, racikan, dan profesi hanya bisa diganti di sini.</p><div class="gulung"><table><tbody>
 <tr><th scope="row">Bu Ratmi</th><td>Quest, dan Warung: Voucher Ojol 30 gold, ganti jenis jamu gratis, jual barang dengan sekali klik. Salah jual? 24 barang terakhir bisa dibeli lagi dengan harga sama.</td></tr>
 <tr><th scope="row">Engkong Jaya</th><td>Tukang Racik: buat dan lebur racikan, ganti bonus gear, naikkan gear Bagus jadi Langka, lebur gear jadi bahan</td></tr>
-<tr><th scope="row">Mas Fajar</th><td>Pegadaian: 6 gear Bagus dan Langka, stoknya ganti tiap 10 menit bermain</td></tr>
+<tr><th scope="row">Mas Fajar</th><td>Pegadaian: 6 gear Bagus dan Langka sesuai level lo, termasuk 1 barang pilihan yang lebih mahal. Stoknya ganti tiap naik level, atau tiap retakan ditutup kalau level sudah maksimal. Unik tidak dijual.</td></tr>
 <tr><th scope="row">Neng Lia</th><td>Gudang, muat 60 gear</td></tr>
 <tr><th scope="row">Coach Yanti</th><td>Kartu profesi pertama, dan reset level skill. Gratis sebelum level 5.</td></tr>
 <tr><th scope="row">Bang Udin</th><td>Angkot ke halte yang sudah aktif</td></tr>
@@ -58,9 +58,9 @@
 <section id="build"><h2>Cara membuat build</h2><p>Build tersusun dari empat hal. Semuanya bebas dicampur.</p>
 <ul class="daftar">
 <li><strong><a href="wiki.html?k=skill">Skill</a></strong> dari tiga wilayah: <span class="STR">STR</span> pukulan dan tahan badan, <span class="AGI">AGI</span> lemparan dan kecepatan, <span class="INT">INT</span> elemen dan heal. Karakter baru mulai dengan Serangan Dasar dan 1 poin skill, lalu dapat 1 poin tiap naik level. Satu poin menaikkan satu skill 1 level, maksimal level 10, dan tiap level menambah kekuatannya 10%. Kebanyakan Aura dan Buff, plus Sprint, Langkah Gaib, dan Kelit Lincah, tidak punya level.</li>
-<li><strong><a href="wiki.html?k=racikan">Racikan</a></strong> dipasang ke skill, 2 slot per skill. Racikan yang sama memberi efek berbeda tergantung peran skill. Levelnya naik dari dipakai bertarung.</li>
+<li><strong><a href="wiki.html?k=racikan">Racikan</a></strong> dipasang ke skill, 2 slot per skill. Racikan yang sama memberi efek berbeda tergantung peran skill. Levelnya naik dari dipakai bertarung. Sorot ikonnya untuk melihat efek di skill yang dipilih.</li>
 <li><strong><a href="wiki.html?k=profesi">Profesi</a></strong> mengubah skill tertentu dan memberi 1 skill khas. Skill yang dikuatkan profesi dapat damage 15% lebih besar. Semua mulai sebagai Pengangguran, tanpa bonus. Pakai kartu profesi untuk membuka profesinya selamanya, lalu aktifkan di menu Profesi. Kartunya hangus. Kartu lain jatuh dari monster Langka, Biawak Kali, dan bos.</li>
-<li><strong><a href="wiki.html?k=gear">Gear</a></strong> mengisi 10 slot dan memberi stat. Makin langka, makin banyak bonusnya: Biasa, Bagus, Langka, <a href="wiki.html?k=unik">Unik</a>. Alt+klik di tas mengunci barang supaya tidak ikut terjual atau dilebur.</li>
+<li><strong><a href="wiki.html?k=gear">Gear</a></strong> mengisi 10 slot dan memberi stat. Makin langka, makin banyak bonusnya: Biasa, Bagus, Langka, <a href="wiki.html?k=unik">Unik</a>. Bonusnya terbagi dua: Utama (damage, stat, HP, Armor, Elakan) dan Pelengkap. Bagus maksimal 1 Utama dan 1 Pelengkap, Langka maksimal 3 dan 2. Angka dalam kurung adalah rentang yang bisa keluar di level barang itu. Alt+klik di tas mengunci barang supaya tidak ikut terjual atau dilebur.</li>
 </ul></section>
 <section id="peran"><h2>Peran skill</h2><div class="gulung"><table><tbody><tr><th scope="row"><a href="wiki.html?Peran=Serang">Serang</a></th><td>Damage ke satu musuh. Untuk bos.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Area">Area</a></th><td>Damage ke banyak musuh.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Gerak">Gerak</a></th><td>Pindah cepat, kejar, atau kabur.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Aura">Aura</a></th><td>Aktif terus selama dipasang. Mencadangkan sebagian Tenaga.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Buff">Buff</a></th><td>Penguat beberapa detik.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Debuff%2FUtilitas">Debuff/Utilitas</a></th><td>Tarik, lambatkan, atau lemahkan musuh.</td></tr><tr><th scope="row"><a href="wiki.html?Peran=Bertahan%2FSupport">Bertahan/Support</a></th><td>Perisai, heal, dan penghalang.</td></tr></tbody></table></div></section>
 <section id="bertahan"><h2>HP, Tenaga, dan mati</h2><ul class="daftar">
@@ -107,7 +107,7 @@
 <li>Belum ada akun, jadi progres tidak ikut pindah ke PC lain.</li>
 <li>Letaknya di <code>%APPDATA%\Godot\app_userdata\Relawan</code>.</li>
 </ul></section>
-<section><a class="tombol" href="unduh/Relawan-0.4.5-windows.zip">Download untuk Windows</a></section>
+<section><a class="tombol" href="unduh/Relawan-0.4.6-windows.zip">Download untuk Windows</a></section>
 </div></div>
 </main>
 <footer class="bawah"><div class="lebar">
