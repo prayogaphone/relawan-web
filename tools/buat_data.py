@@ -18,6 +18,7 @@ GABUNG_PULAU = {"Bali-NT": "Sulawesi + Bali-NT", "Sulawesi": "Sulawesi + Bali-NT
 GANTI = [
     (r"\s*Lihat tab Racikan\.", ""), (r"\s*Dipakai di tab Crafting(?=[:.])", " Dipakai di Tukang Racik"), (r"di tab Crafting", "di Tukang Racik"),
     (r",? lihat tab \w+", ""), (r"\s*\(6 jenis di tab Konsumsi & Bahan\)", ""), (r"di tab Konsumsi & Bahan", "ada di Jamu & bahan"), (r"\s*ala flask PoE", ""), (r"\s*\(tab [^)]*\)", ""),
+    (r"\s*\(detail di tab Monster\)", ""), (r"\s*Detail di tab Monster\.", ""), (r"\s*Menggantikan \"[^\"]*\"\.", ""),
     (r"Efek per poin di tab Rumus", "Efek per poin"), (r"\s*Nilai peran dan faktor tier ada di tab Angka Dasar\.", ""), (r"\s*Angka per skill ada di tab Skill\.", ""),
     (r"Nilai per peran di tab Angka Dasar\.\s*", ""), (r"\s*EXP per level dan waktu per pulau di tab Leveling", ""), (r"\bevasion\b", "Elakan"),
 ]
@@ -53,6 +54,27 @@ def baris(wb, nama):
 
 def pecah(s, pola=r"[,;]"):
     return [x.strip() for x in re.split(pola, s or "") if x and x.strip() and x.strip() != "—"]
+
+
+def daftar_monster(s):
+    """Isi kolom monster di Peta: buang penanda kelompok seperti "pendukung:"."""
+    return [re.sub(r"^pendukung:\s*", "", x) for x in pecah(bersih(s))]
+
+
+def tabel_monster(wb):
+    """Tab Monster berisi tiga tabel dan satu aturan: monster, tingkat, sifat, sebaran."""
+    semua = [list(r) + [None] * 9 for r in wb["Monster"].iter_rows(values_only=True)]
+    awal = {r[0]: i for i, r in enumerate(semua) if r[0]}
+
+    def ambil(judul_tabel):
+        hasil = []
+        for r in semua[awal[judul_tabel] + 1:]:
+            if not r[0]:
+                break
+            hasil.append(r)
+        return hasil
+
+    return ambil("Monster"), ambil("Tingkat monster"), ambil("Sifat (Elite & Langka)"), semua[awal["Aturan sebaran"]][1]
 
 
 def tautan(kat, nama):
@@ -182,10 +204,17 @@ def main(berkas):
             e["lvl"].append(lvl)
         e["catatan"] = e["catatan"] or catatan
 
+    # Tab Monster memberi angka dan perilaku untuk monster yang sudah ada di prototipe
+    t_monster, t_tingkat, t_sifat, t_sebaran = tabel_monster(wb)
+    rinci_monster = {r[0]: r for r in t_monster}
+    jenis_khusus = {r[0]: r[2] for r in t_monster if r[2] in ("Pendukung", "Bos dungeon")}
+    pulau_dari = {r[0]: (r[1], r[2]) for r in T["Peta"]}
+
     for r in T["Peta"]:
-        for x in pecah(r[6]):
-            tambah(x, "Biasa", r[1], tautan("daerah", r[0]), r[2])
-        tambah(r[7], "Elite", r[1], tautan("daerah", r[0]), r[2])
+        for x in daftar_monster(r[6]):
+            tambah(x, jenis_khusus.get(x, "Biasa"), r[1], tautan("daerah", r[0]), r[2])
+        for x in pecah(r[7]):
+            tambah(x, "Elite", r[1], tautan("daerah", r[0]), r[2])
         tambah(r[8], "Bos area", r[1], tautan("daerah", r[0]), r[2])
     for r in T["Pulau & Raid"]:
         if r[0] == "Endgame":
@@ -196,6 +225,11 @@ def main(berkas):
         tambah(r[5], "Bos raid", r[0], f"Raid {r[0]}, bos akhir", "50", r[6])
         for x in pecah(r[7]):
             tambah(x, "Hantu (langka)", r[0], f"Varian langka di {r[0]}", r[1])
+    for r in t_monster:
+        if not any(k[0] == r[0] for k in mon):
+            daerah = tanpa_kurung(r[1])
+            tambah(r[0], jenis_khusus.get(r[0], "Biasa"), pulau_dari[daerah][0], tautan("daerah", daerah), pulau_dari[daerah][1])
+
     def ke_monster(asli, jenis):
         nama = judul(tanpa_kurung(asli))
         akhir = "-" + slug(jenis) if any(k[0] == nama and k[1] != jenis for k in mon) else ""
@@ -204,9 +238,18 @@ def main(berkas):
     for (nama, jenis), e in mon.items():
         teks = e["catatan"][:1].upper() + e["catatan"][1:] if e["catatan"] else f"{'Monster biasa' if jenis == 'Biasa' else jenis} di {', '.join(e['pulau'])}."
         jatuh = unik_dari.get(nama.lower(), [])
-        bahan = {"Biasa": "Bahan umum, gear, racikan daerah", "Elite": "Inti Elite, gear, racikan daerah", "Bos area": "Inti Elite, gear, racikan daerah", "Bos pulau": "Gear, peluang kecil Inti Retakan Murni", "Bos raid": "Gear, serpihan raid"}.get(jenis, "")
-        x = isi("monster", nama, teks[:-1] + "." if teks.endswith(".") else teks + ".", {"Pulau": e["pulau"], "Jenis": [jenis]}, [["Level", ", ".join(e["lvl"])], ["Jatuhan", bahan], ["Gear unik", jatuh]])
+        rinci = rinci_monster.get(nama)
+        if rinci:
+            teks = bersih(rinci[3])
+            if jenis == "Bos dungeon":
+                jatuh = [u for d, unik in unik_dari.items() if d in rinci[8].lower() for u in unik]
+        bahan = {"Biasa": "Bahan umum, gear, racikan daerah", "Elite": "Inti Elite, gear, racikan daerah", "Bos area": "Inti Elite, gear, racikan daerah", "Pendukung": "Bahan umum, gear, racikan daerah", "Bos dungeon": "Inti Elite, gear, racikan daerah", "Bos pulau": "Gear, peluang kecil Inti Retakan Murni", "Bos raid": "Gear, serpihan raid"}.get(jenis, "")
+        x = isi("monster", nama, teks[:-1] + "." if teks.endswith(".") else teks + ".", {"Pulau": e["pulau"], "Jenis": [jenis]}, [
+            ["Level", ", ".join(e["lvl"])], ["Serangan", bersih(rinci[4]) if rinci else ""], ["HP di level 1", angka(rinci[5]) if rinci else ""], ["Damage di level 1", angka(rinci[6]) if rinci and rinci[6] else ""],
+            ["EXP", angka(rinci[7]) if rinci else ""], ["Catatan", bersih(rinci[8]) if rinci else ""], ["Jatuhan", bahan], ["Gear unik", jatuh]])
         x["g"] = "Ada di " + ", ".join(e["tempat"]) + "."
+        if rinci and (m := re.search(r"\(([^)]*)\)", rinci[1])):
+            x["g"] = "Ada di " + ", ".join(tautan("dungeon", r[3]) for r in T["Pulau & Raid"] if r[3].startswith(m[1])) + "."
         if jenis != "Biasa" and any(k[0] == nama and k[1] != jenis for k in mon):
             x["id"] += "-" + slug(jenis)
         hasil.append(x)
@@ -214,7 +257,7 @@ def main(berkas):
     for r in T["Peta"]:
         prof = [tautan("profesi", p[0]) for p in T["Profesi"] if re.search(rf"\b{re.escape(r[0])}\b(?! (?:Barat|Tengah|Selatan|Utara|Timur|Pegunungan))", p[5]) or (r[0] == "DKI Jakarta" and "Jakarta" in p[5]) or (r[0] == "DI Yogyakarta" and "Yogyakarta" in p[5])]
         hasil.append(isi("daerah", r[0], f"Kota hub {r[4]}. Bos area: {r[8]}.", {"Pulau": [r[1]], "Jalur": ["Utama" if r[3].startswith("Utama") else "Sampingan"]},
-            [["Level", r[2]], ["Jalur", r[3]], ["Lokasi berburu", pecah(r[5], ";")], ["Monster", [tautan("monster", judul(tanpa_kurung(x))) for x in pecah(r[6])]], ["Elite", ke_monster(r[7], "Elite")], ["Bos area", ke_monster(r[8], "Bos area")],
+            [["Level", r[2]], ["Jalur", r[3]], ["Lokasi berburu", pecah(r[5], ";")], ["Monster", [tautan("monster", judul(tanpa_kurung(x))) for x in daftar_monster(r[6])]], ["Elite", [ke_monster(x, "Elite") for x in pecah(r[7])]], ["Bos area", ke_monster(r[8], "Bos area")],
              ["Racikan", [tautan("racikan", tanpa_kurung(x)) + (" (langka)" if "langka" in x else "") for x in pecah(r[9], ";")]], ["Quest profesi", prof],
              ["Gear unik", [tautan("unik", tanpa_kurung(u[0])) for u in T["Gear Unik"] if u[5].endswith(f"({r[0]})")]]]))
 
@@ -250,6 +293,12 @@ def main(berkas):
     kerangka = {r[0]: r[1] for r in baris(wb, "Kerangka")}
     hasil.append(isi("rumus", "Aturan profesi dan Pengangguran", bersih(kerangka["Profesi"]), {}, [["Cara dapat", bersih(kerangka["Profesi: cara dapat"])]]))
     hasil.append(isi("rumus", "Tampilan karakter", bersih(kerangka["Tampilan karakter"]), {}, []))
+
+    # Tingkat dan sifat monster dari tab Monster
+    tingkat = [f"{r[0]} ({r[1].lower()}): HP {angka(r[2])}x, damage {angka(r[3])}x, ukuran {angka(r[4])}x, EXP {angka(r[5])}x. {bersih(r[7])}. {bersih(r[8]).replace('—', '')}".strip() for r in t_tingkat if isinstance(r[2], (int, float))]
+    charge = ", ".join(f"{r[0]} +{angka(r[6])}" for r in t_tingkat)
+    hasil.append(isi("rumus", "Tingkat monster", bersih(kerangka["Monster: tingkat"]), {}, [["Pengali", tingkat], ["Charge jamu per kill", charge], ["Sebaran", bersih(t_sebaran)]]))
+    hasil.append(isi("rumus", "Sifat monster Elite dan Langka", "Elite membawa 1 sampai 2 sifat, Langka 2 sampai 4.", {}, [[r[0], bersih(r[1])] for r in t_sifat]))
 
     # Pemeriksaan: tautan harus punya tujuan, id harus unik, dan daftar prototipe harus cocok
     ada = [f"{e['k']}/{e['id']}" for e in hasil]

@@ -137,10 +137,18 @@
     "Tikus Got": "Menggigit dari dekat, datang bergerombol.",
     "Biawak": "Menerkam setelah ancang-ancang. Dodge saat dia berhenti.",
     "Biawak Kali": "Muncul di gelombang terakhir tiap retakan, dan menjaga beberapa tempat.",
-    "Raja Biawak Ciliwung": "Di Plaza Tugu, setelah semua retakan di sana ditutup. Jurus baru keluar di 75%, 50%, dan 25% HP."
+    "Raja Biawak Ciliwung": "Di Plaza Tugu, setelah semua retakan di sana ditutup. Jurus baru keluar di 75%, 50%, dan 25% HP.",
+    "Kecoak Gas": "Lingkaran merah berarti dia akan meledak. Bunuh duluan atau lari keluar lingkaran.",
+    "Kelelawar Kota": "Menembak dari jauh, dan bisa turun tiba-tiba dari atas.",
+    "Dukun Retakan": "Menemani kelompok monster dan memanggil tikus.",
+    "Tunas Retakan": "Menemani kelompok monster. Hancurkan duluan supaya yang lain berhenti pulih.",
+    "Kodok Got": "Di Gorong-gorong. Bersembunyi, lalu menerkam saat lo mendekat.",
+    "Ular Got": "Di Gorong-gorong. Bersembunyi, dan gigitannya meracuni.",
+    "Induk Tikus": "Elite di Gorong-gorong.",
+    "Raja Tikus Got": "Terbuka setelah dua katup diputar. Saat muncul tulisan AIR NAIK, berdiri di atas pipa kuning."
   },
   "daerah": {
-    "DKI Jakarta": "Gang Ronda (kota), Kampung Ciliwung, Pasar Senja, Plaza Tugu, Gorong-gorong, dan Retakan Jakarta. Monster tambahan di versi ini: Kecoak Gas, Kelelawar Kota, Dukun Retakan, dan Tunas Retakan."
+    "DKI Jakarta": "Gang Ronda (kota), Kampung Ciliwung, Pasar Senja, Plaza Tugu, Gorong-gorong, dan Retakan Jakarta."
   },
   "dungeon": {
     "Gorong-gorong Jakarta": "Masuk dari Pasar Senja setelah bicara dengan Engkong Jaya. Dimainkan sendirian. Isinya Kodok Got, Ular Got, dan Induk Tikus. Putar dua katup untuk membuka sarang Raja Tikus Got."
