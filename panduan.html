@@ -16,7 +16,7 @@
 <a class="lompat" href="#isi">Langsung ke isi</a>
 <header class="atas"><div class="lebar"><a class="merek" href="./">Relawan</a><nav aria-label="Utama"><a href="./">Beranda</a><a href="cara-main.html">Cara main</a><a href="wiki.html" aria-current="page">Wiki</a></nav></div></header>
 <main id="isi">
-<div class="lebar kepala"><h1>Panduan lengkap</h1><p class="redup">Semua detail untuk versi 0.4.9. Baru pertama main? Mulai dari <a href="cara-main.html">Cara main</a>.</p></div>
+<div class="lebar kepala"><h1>Panduan lengkap</h1><p class="redup">Semua detail untuk versi 0.4.10. Baru pertama main? Mulai dari <a href="cara-main.html">Cara main</a>.</p></div>
 <div class="lebar isi-halaman">
 <nav aria-label="Isi halaman"><ul><li><a href="#mulai">Sebelum mulai</a></li><li><a href="#kontrol">Kontrol</a></li><li><a href="#babak">Babak 1</a></li><li><a href="#lanjut">Babak 2 sampai 5</a></li><li><a href="#kota">Kota</a></li><li><a href="#jalan">Pindah tempat</a></li><li><a href="#build">Cara membuat build</a></li><li><a href="#peran">Peran skill</a></li><li><a href="#bertahan">HP, Tenaga, dan mati</a></li><li><a href="#monster">Monster</a></li><li><a href="#bos">Bos</a></li><li><a href="#retakan">Retakan</a></li><li><a href="#tugas">Papan Tugas</a></li><li><a href="#uji">Mode Uji</a></li><li><a href="#tips">Tips</a></li><li><a href="#simpan">Simpanan</a></li></ul></nav>
 <div class="panduan">
@@ -62,8 +62,9 @@
 </tbody></table></div></section>
 <section id="jalan"><h2>Pindah tempat</h2><ul class="daftar">
 <li><strong>Pos Ronda</strong> aktif sendiri saat dilewati. Yang terakhir dilewati jadi tempat bangkit.</li>
+<li><strong>Area yang ditinggal</strong> tetap sama selama 10 menit, juga kalau game ditutup. Setelah itu monsternya terisi lagi. Area yang sudah tuntas mulai dari awal, termasuk bosnya. Kalau sasaran quest di area itu kurang, monsternya langsung terisi.</li>
 <li><strong>Halte</strong> diaktifkan dengan <kbd>G</kbd>. Dari kota atau halte yang aktif, klik area yang sudah didatangi di Peta Dunia untuk langsung pindah.</li>
-<li><strong>Panggil Ojol</strong> dengan <kbd>V</kbd>, lalu naik dengan <kbd>G</kbd>. Ojolnya menunggu di kota untuk mengantar balik ke titik yang sama. Tidak bisa dipanggil saat bos muncul.</li>
+<li><strong>Panggil Ojol</strong> dengan <kbd>V</kbd>, lalu naik dengan <kbd>G</kbd>. Ojolnya menunggu di kota untuk mengantar balik ke titik yang sama. Tidak bisa dipanggil selama lawan bos.</li>
 </ul></section>
 <section id="build"><h2>Cara membuat build</h2><p>Build tersusun dari empat hal. Semuanya bebas dicampur.</p>
 <ul class="daftar">
@@ -77,7 +78,7 @@
 <li>Skill memakai Tenaga, kecuali skill Gerak dan Buff yang hanya punya cooldown. Serangan Dasar gratis dan mengisi Tenaga tiap kena. Bentuknya ikut senjata: memukul, menembak, atau bola Gaib yang menguat dari INT. Kalau Tenaga kurang, tombol skill serangan otomatis jadi Serangan Dasar.</li>
 <li>Ada dua botol terpisah: Botol Jamu untuk HP dan Jamu Tenaga untuk Tenaga. Tiap botol muat 60 charge dan diminum manual. Kunyit Asam memakai 30 charge sekali minum, Beras Kencur 20. Jenis lain terbuka di level 5, 10, 20, 30, dan 40, dan diganti gratis di Warung.</li>
 <li>Charge kedua botol terisi dari kill: musuh biasa 1, Elite 3, Langka dan Biawak Kali 5, bos 20.</li>
-<li>Tumbang berarti bangkit di Pos Ronda terakhir dengan HP, Tenaga, dan jamu penuh. EXP, barang, dan retakan yang sudah ditutup tetap aman. Layar menunjukkan apa yang memukul lo terakhir.</li>
+<li>Tumbang berarti bangkit di Pos Ronda terakhir dengan HP, Tenaga, dan jamu penuh. EXP, barang, dan retakan yang sudah ditutup tetap aman, dan monster biasa yang sudah mati tetap mati. Bos yang sedang dilawan pulih penuh. Layar menunjukkan apa yang memukul lo terakhir.</li>
 </ul></section>
 <section id="monster"><h2>Monster</h2><p>Warna menunjukkan tingkatnya. Arahkan mouse ke monster untuk melihat sifatnya di atas layar.</p><ul class="daftar">
 <li><strong>Elite</strong> berwarna biru, datang 2 sampai 4 sekaligus dengan 1 sampai 2 sifat yang sama.</li>
@@ -96,6 +97,8 @@
 <tr><th scope="row"><a href="wiki.html#monster/banaspati">Banaspati</a></th><td>Mengejar lalu meledak, seperti Kecoak Gas tapi berapi.</td></tr>
 </tbody></table></div><p>Semua hantu ada di <a href="wiki.html?k=monster&amp;Jenis=Hantu">wiki</a>.</p></section>
 <section id="bos"><h2>Bos</h2><ul class="daftar">
+<li>Begitu bos muncul, arenanya tertutup pagar kristal ungu. Lo dan bosnya tidak bisa keluar sampai salah satu tumbang.</li>
+<li>Kalau lo tumbang, pertarungannya diulang dari awal dengan HP bos penuh. Pagarnya terbuka, jadi lo bisa pulang dan ganti skill di kota dulu.</li>
 <li>Di 75%, 50%, dan 25% HP, bos mengeluarkan jurus besar. Tulisan di layar bilang harus apa.</li>
 <li><a href="wiki.html#monster/raja-tikus-got"><strong>Raja Tikus Got</strong></a>: saat muncul tulisan AIR NAIK, berdiri di atas pipa kuning.</li>
 <li><a href="wiki.html#monster/raja-biawak-ciliwung"><strong>Raja Biawak Ciliwung</strong></a>: kalau dia kebal, bunuh dua penjaganya. Saat banjir, lari ke lingkaran biru.</li>
@@ -106,8 +109,8 @@
 <li>Kalahkan monster sampai Bar Retakan penuh, lalu tumbangkan bosnya. Hadiahnya peti dan kunci yang naik 1 tingkat, atau 2 tingkat kalau lo tidak pernah tumbang.</li>
 <li>Mulai tingkat 5 ada 1 pengubah acak, tingkat 8 ada 2, tingkat 12 ada 3. Contohnya monster lebih cepat, jamu terisi lebih lambat, atau monster meledak setelah mati.</li>
 <li>Tingkat 3 ke atas bisa menjatuhkan racikan dan gear unik yang tidak ada di tempat lain. Tingkat 5 ke atas memberi Inti Retakan Murni.</li>
-<li>Tumbang tiga kali berarti gagal, balik ke kota, dan kuncinya turun 1 tingkat. Tidak ada batas waktu.</li>
-<li>Kehabisan kunci? Beli di Warung, racik di Tukang Racik, atau kalahkan bos lagi.</li>
+<li>Tumbang saat lawan bosnya juga mengulang pertarungan dari awal. Tumbang tiga kali berarti gagal, balik ke kota, dan kuncinya turun 1 tingkat. Tidak ada batas waktu.</li>
+<li>Kehabisan kunci? Beli di Warung, racik di Tukang Racik, atau kalahkan bos lagi setelah areanya terisi ulang.</li>
 </ul></section>
 <section id="tugas"><h2>Papan Tugas</h2><p>Ada di Gang Ronda, terbuka setelah quest Retakan di Kampung Ciliwung.</p><ul class="daftar">
 <li>Ambil sampai 3 tugas sekaligus, kerjakan di map mana saja, lalu lapor di papan yang sama.</li>
@@ -130,7 +133,7 @@
 <li>Belum ada akun, jadi progres tidak ikut pindah ke PC lain.</li>
 <li>Letaknya di <code>%APPDATA%\Godot\app_userdata\Relawan</code>.</li>
 </ul></section>
-<section><a class="tombol" href="unduh/Relawan-0.4.9-windows.zip">Download untuk Windows</a></section>
+<section><a class="tombol" href="unduh/Relawan-0.4.10-windows.zip">Download untuk Windows</a></section>
 </div></div>
 </main>
 <footer class="bawah"><div class="lebar">
